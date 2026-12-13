@@ -87,9 +87,13 @@ The board does not need a wholesale redesign. The critical issue is the original
 
    This is a valid custom extension, but label it clearly as a non-standard/extended UPDI header. Check that any programmer cable or connected hardware leaves those additional pins undriven and will not conflict with the UART/LED circuitry.
 
-8. **[Compatibility limitation] High-voltage UPDI activation**
+8. **[Known design limitation — not required for intended use] No high-voltage UPDI activation**
 
-   The circuit provides normal UPDI signalling but does not provide a high-voltage UPDI activation pulse. Some device configurations may require high-voltage activation to recover or re-enter UPDI programming. Check the fuse and recovery requirements for the exact target MCU (including the intended ATtiny1614 use case) and document that this board does not provide that recovery function.
+   This board implements normal UPDI signalling only. It does not generate the high-voltage activation pulse required by some AVR UPDI devices/configurations to recover the interface after the UPDI pin has been repurposed or the relevant fuse configuration has disabled normal UPDI entry.
+
+   This is a deliberate, known limitation of the design, not an outstanding fault. It is not required for the intended use case: programming the target devices in their normal UPDI configuration, including the planned ATtiny1614 application. If a target ever requires high-voltage UPDI activation for recovery, this board cannot perform that operation; use a suitable high-voltage-capable programmer or recovery arrangement.
+
+   Keep this limitation visible in the project documentation so that users do not assume the interface provides full UPDI recovery capability.
 
 9. **[Usage note] Shared UART resources**
 
