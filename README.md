@@ -36,13 +36,20 @@ The board does not need a wholesale redesign, but there is one critical supply-r
 
 ### Findings and actions
 
-1. **[Critical] MAX3072E supply voltage**
+1. **[Critical — component selection] Replace MAX3072E with a 5 V-compatible transceiver**
 
-   The MAX3072E is a 3.3 V RS-485 transceiver; its specified operating supply is 3.3 V ±10 %. The current design connects its VCC pin to +5 V. This is outside the device's operating specification and must be corrected before use.
+   The MAX3072E is a 3.3 V RS-485 transceiver; its specified operating supply is 3.3 V ±10 %. The current design connects its VCC pin to +5 V, which is outside its operating specification. Do not power the MAX3072E from +5 V.
 
-   - Connect U7 VCC to the regulated +3V3 rail, or select a 5 V-compatible RS-485 transceiver instead.
-   - Provide a local 100 nF bypass capacitor directly between U7 VCC and GND. The existing capacitors do not clearly provide local decoupling on the +3V3 rail at U7.
-   - Recheck the transceiver's logic-level compatibility with the USB-UART adapter after making the change.
+   To consolidate component purchasing through RS Components, the preferred candidate is the **Texas Instruments SN65HVD485EDR** (SOIC-8). It operates from 4.5 V to 5.5 V and has the conventional half-duplex RS-485 pin arrangement (R, /RE, DE, D, GND, A, B, VCC), making it a potential direct functional replacement for U7. Check the exact KiCad symbol pin mapping, footprint, package suffix, and PCB pad mapping before substitution.
+
+   Key differences and considerations:
+   - 5 V supply operation is compatible with the board's +5 V rail.
+   - Maximum data rate is 10 Mbit/s; this is more than required for a low-rate transducer network, but is not a problem in itself.
+   - Receiver input loading is 1/2 unit load, supporting up to 64 standard unit loads. The intended network of up to eight transducers is within this limit, subject to the actual node loading and topology.
+   - Its ±15 kV ESD figure is human-body-model (HBM) protection, not IEC 61000-4-2 contact-discharge protection or proof of cable-surge immunity.
+   - RS Components listing identified during this review: stock number **814-3830**. The listing indicated limited/last RS stock at the time checked; confirm current availability and lifecycle before committing to production. Supplier consolidation is a preference, not evidence of long-term supply assurance.
+
+   After substitution, provide a local 100 nF bypass capacitor directly between U7 VCC and GND, close to the device. Confirm the USB-UART adapter's logic levels are compatible with the transceiver's DI and RO pins.
 
 2. **[Recommended] RS-485 direction-control default**
 
@@ -58,9 +65,9 @@ The board does not need a wholesale redesign, but there is one critical supply-r
 
    R18 and R19 provide symmetrical 10 Ω series resistance in the A and B lines. This is a plausible damping/protection measure, but validate signal quality at the intended baud rate and with the actual cable.
 
-   There is no external TVS protection shown on the A/B connector. The MAX3072E's stated ±15 kV human-body-model (HBM) ESD rating is an IC-level rating; it is not equivalent to IEC cable-port ESD or surge protection. For a cable leaving the enclosure or running through a noisy ROV installation, assess suitable bus-side TVS protection and connector/cable protection.
+   There is no external TVS protection shown on the A/B connector. The SN65HVD485E's stated ±15 kV human-body-model (HBM) ESD rating is an IC-level rating; it is not equivalent to IEC cable-port ESD or surge protection. For a cable leaving the enclosure or running through a noisy ROV installation, assess suitable bus-side TVS protection and connector/cable protection.
 
-   The MAX3072E is a slew-rate-limited part with a maximum data rate of 250 kbit/s. This is suitable for many low-rate transducer networks, but check that it meets the actual bus requirement.
+   The SN65HVD485E supports up to 10 Mbit/s. The intended transducer network is expected to operate much more slowly; set the actual baud rate according to the transducer protocol, cable length, topology, and measured signal integrity. The higher headline data rate does not remove the need for correct termination, biasing, and layout.
 
 5. **[Important] UART voltage levels are not selected by JP3**
 
@@ -96,8 +103,10 @@ This assessment assumes the diode orientation and resistor connections match the
 
 ### Pre-release verification checklist
 
-- [ ] Correct U7 VCC to +3V3, or fit a 5 V-compatible transceiver.
-- [ ] Add/confirm local 100 nF decoupling at U7's actual supply.
+- [ ] Replace the MAX3072E with the SN65HVD485EDR, or select another correctly specified 5 V-compatible transceiver.
+- [ ] Verify U7 symbol pin mapping, SOIC-8 footprint, package suffix, and PCB pad mapping against the SN65HVD485E datasheet.
+- [ ] Add/confirm local 100 nF decoupling between U7 VCC and GND.
+- [ ] Confirm current RS Components stock and longer-term supply before production.
 - [ ] Confirm RTS0 polarity and receive-safe default state.
 - [ ] Decide whether the 120 Ω termination should be selectable.
 - [ ] Check RS-485 waveform and communications with the intended cable and baud rate.
@@ -110,7 +119,9 @@ This assessment assumes the diode orientation and resistor connections match the
 
 ### References
 
-- [Analog Devices MAX3072E product information and datasheet](https://www.analog.com/en/products/max3072e.html)
+- [Texas Instruments SN65HVD485E product information and datasheet](https://www.ti.com/product/SN65HVD485E)
+- [RS Components — SN65HVD485EDR, stock number 814-3830](https://uk.rs-online.com/web/p/line-interface-ics/0389170)
+- [Analog Devices MAX3072E product information and datasheet](https://www.analog.com/en/products/max3072e.html) — original device reviewed; not suitable for the +5 V connection shown.
 - [Microchip AN2519 — UPDI](https://ww1.microchip.com/downloads/en/Appnotes/AN2519-Getting-Started-with-Atmel-START-and-UPDI-DS00002519.pdf)
 - [Microchip AVR UPDI documentation](https://onlinedocs.microchip.com/)
 
