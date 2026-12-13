@@ -23,3 +23,94 @@ You may use, study, modify, and redistribute the sorcecode, schematic and PCB la
 - [SquashedFly](https://squashedfly.eu/)
 - [UART TX/RX swapping made simple](https://philipmcgaw.com/uart-tx-rx-swapping-made-simple/) — poka‑yoke UART symbol and footprints used on this board
 - [KiCad](https://www.kicad.org/) — PCB design software
+
+## Design review — 13 December 2026
+
+This review records an engineering review of the current KiCad schematic and PCB layout. It is a design review, not a claim that the assembled board has been electrically tested. Confirm the points below against the final schematic, component datasheets, and the intended USB-to-UART adapter before manufacture.
+
+### Overall assessment
+
+The overall concept is sound: a common USB-to-TTL serial adapter is broken out to UPDI, two UART interfaces, and an RS-485 interface. The solder-selectable TX/RX crossover is a useful poka-yoke feature. The UPDI single-wire interface and shared UART resources are reasonable for a compact development/programming board.
+
+The board does not need a wholesale redesign, but there is one critical supply-rail issue to correct before powering the RS-485 section.
+
+### Findings and actions
+
+1. **[Critical] MAX3072E supply voltage**
+
+   The MAX3072E is a 3.3 V RS-485 transceiver; its specified operating supply is 3.3 V ±10 %. The current design connects its VCC pin to +5 V. This is outside the device's operating specification and must be corrected before use.
+
+   - Connect U7 VCC to the regulated +3V3 rail, or select a 5 V-compatible RS-485 transceiver instead.
+   - Provide a local 100 nF bypass capacitor directly between U7 VCC and GND. The existing capacitors do not clearly provide local decoupling on the +3V3 rail at U7.
+   - Recheck the transceiver's logic-level compatibility with the USB-UART adapter after making the change.
+
+2. **[Recommended] RS-485 direction-control default**
+
+   U7's active-low receiver enable (RE) and driver enable (DE) are both controlled by RTS0. This gives the intended half-duplex behaviour if the adapter/software polarity is as expected: RTS0 low selects receive; RTS0 high selects transmit.
+
+   Add a pull-down (for example, 10 kΩ) to RTS0 so the transceiver defaults to receive with its driver disabled while the adapter is disconnected, resetting, or not actively driving the control line. Confirm RTS polarity in the host software.
+
+3. **[Configuration] RS-485 termination**
+
+   R17 provides a fixed 120 Ω termination across A and B. This is appropriate when this board is at a physical end of the RS-485 trunk. If the board may be connected mid-bus, make the termination selectable or leave it unpopulated. A bus should normally have termination only at its two physical ends.
+
+4. **[Review in testing] RS-485 series resistors and protection**
+
+   R18 and R19 provide symmetrical 10 Ω series resistance in the A and B lines. This is a plausible damping/protection measure, but validate signal quality at the intended baud rate and with the actual cable.
+
+   There is no external TVS protection shown on the A/B connector. The MAX3072E's stated ±15 kV human-body-model (HBM) ESD rating is an IC-level rating; it is not equivalent to IEC cable-port ESD or surge protection. For a cable leaving the enclosure or running through a noisy ROV installation, assess suitable bus-side TVS protection and connector/cable protection.
+
+   The MAX3072E is a slew-rate-limited part with a maximum data rate of 250 kbit/s. This is suitable for many low-rate transducer networks, but check that it meets the actual bus requirement.
+
+5. **[Important] UART voltage levels are not selected by JP3**
+
+   JP3 selects the target +Ve supply from +5 V or +3V3. It does not level-shift the UART TX/RX signals. The adapter's actual UART I/O voltage must be compatible with the target device.
+
+   In particular, check the voltage presented to RX1 by the target UPDI line. The 470 Ω series resistor is not a logic-level translator and must not be treated as over-voltage protection. Confirm the target pin's input limits and the adapter's I/O levels for both 3.3 V and 5 V target configurations.
+
+6. **[Important] External supply and USB-adapter power interaction**
+
+   J16 exposes the +5 V, +Ve, and +3V3 rails, while the adapter headers also expose adapter supply rails. Applying an external supply at J16 while the USB-TTL adapter is also powering those rails could parallel supplies or back-feed the adapter.
+
+   Define and document the permitted power-source arrangements. Ensure that external and USB-derived supplies cannot unintentionally drive one another; use explicit source selection or suitable power isolation/ORing if simultaneous connection is possible. Also define the available current and protection for the +5 V rail brought out at the RS-485 connector.
+
+7. **[Documentation] UPDI connector pinout**
+
+   J1 uses the familiar six-pin UPDI header positions for UPDI, target VCC, and GND, but pins 3, 4, and 5 are repurposed for the feedback LED and UART0 signals. The standard Microchip six-pin UPDI header defines pins 3, 4, and 5 as no-connect.
+
+   This is a valid custom extension, but label it clearly as a non-standard/extended UPDI header. Check that any programmer cable or connected hardware leaves those additional pins undriven and will not conflict with the UART/LED circuitry.
+
+8. **[Compatibility limitation] High-voltage UPDI activation**
+
+   The circuit provides normal UPDI signalling but does not provide a high-voltage UPDI activation pulse. Some device configurations may require high-voltage activation to recover or re-enter UPDI programming. Check the fuse and recovery requirements for the exact target MCU (including the intended ATtiny1614 use case) and document that this board does not provide that recovery function.
+
+9. **[Usage note] Shared UART resources**
+
+   UART0 is shared between the external UART0 connector, the RS-485 transceiver, and the J1 crossover path. UART1 is shared between the external UART1 connector and the UPDI interface. These are alternative uses of the same serial resources, not independent interfaces that can all operate concurrently. Make this explicit in the connector/use documentation.
+
+### UPDI interface assessment
+
+The passive UART-to-UPDI arrangement using the Schottky diode and series resistors is a sensible way to combine transmit and receive paths for a single-wire, half-duplex UPDI connection. The diode arrangement allows the transmit path to pull the UPDI line low while preventing the adapter's TX-high state from directly driving the line high; the receive path senses the target line through its series resistance.
+
+This assessment assumes the diode orientation and resistor connections match the current schematic. The series resistance does not provide general-purpose voltage translation, so the target and adapter logic levels still need to be compatible.
+
+### Pre-release verification checklist
+
+- [ ] Correct U7 VCC to +3V3, or fit a 5 V-compatible transceiver.
+- [ ] Add/confirm local 100 nF decoupling at U7's actual supply.
+- [ ] Confirm RTS0 polarity and receive-safe default state.
+- [ ] Decide whether the 120 Ω termination should be selectable.
+- [ ] Check RS-485 waveform and communications with the intended cable and baud rate.
+- [ ] Decide whether external A/B TVS protection is required for the installation.
+- [ ] Document allowed USB and external power-source combinations; check for back-feeding.
+- [ ] Confirm adapter UART logic levels against the target voltage and MCU input limits.
+- [ ] Label J1 as an extended, non-standard UPDI header.
+- [ ] Document UART0/UART1 resource sharing and the lack of high-voltage UPDI activation.
+- [ ] Perform powered bench tests before connecting the board to the ROV or other field wiring.
+
+### References
+
+- [Analog Devices MAX3072E product information and datasheet](https://www.analog.com/en/products/max3072e.html)
+- [Microchip AN2519 — UPDI](https://ww1.microchip.com/downloads/en/Appnotes/AN2519-Getting-Started-with-Atmel-START-and-UPDI-DS00002519.pdf)
+- [Microchip AVR UPDI documentation](https://onlinedocs.microchip.com/)
+
