@@ -32,7 +32,7 @@ This review records an engineering review of the current KiCad schematic and PCB
 
 The overall concept is sound: a common USB-to-TTL serial adapter is broken out to UPDI, two UART interfaces, and an RS-485 interface. The solder-selectable TX/RX crossover is a useful poka-yoke feature. The UPDI single-wire interface and shared UART resources are reasonable for a compact development/programming board.
 
-The board does not need a wholesale redesign, but there is one critical supply-rail issue to correct before powering the RS-485 section.
+The board does not need a wholesale redesign. The critical issue is the original RS-485 transceiver's supply incompatibility; the review now identifies a 5 V replacement candidate, subject to schematic/PCB verification and confirmation of RS availability.
 
 ### Findings and actions
 
