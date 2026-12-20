@@ -51,6 +51,13 @@ The board does not need a wholesale redesign. The critical issue is the original
 
    After substitution, provide a local 100 nF bypass capacitor directly between U7 VCC and GND, close to the device. Confirm the USB-UART adapter's logic levels are compatible with the transceiver's DI and RO pins.
 
+
+   **Cross-project alternative — STMicroelectronics ST4E1240DT (RS Stock No. 152-175):** This is now the preferred candidate to evaluate for common use across the UPDI interface and the Buoy common PCB. RS lists it in SO-8, supplied as a tape of five, with a 3.0–5.5 V supply range; see the [RS Components listing](https://uk.rs-online.com/web/p/line-interface-ics/0152175) and [STMicroelectronics datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf). It is a half-duplex device rated up to 40 Mbit/s, supports up to 100 nodes, and specifies ±12 kV IEC 61000-4-2 contact-discharge protection on the bus pins, plus fail-safe receiver, thermal shutdown and hot-swap features. This provides genuine 3.3 V / 5 V supply flexibility, unlike the SN65HVD485E, which is a 5 V-only part.
+
+   The exact **ST4E1240DT SO-8** order code is rated **−40 °C to +85 °C**; the +125 °C rating belongs to the DFN8 ST4E1240IQT variant. RS currently displays +125 °C in one product attribute, so use the manufacturer's ordering table as authoritative. The buoy's −10 °C to +50 °C development target is within the SO-8 rating.
+
+   Do not treat this as an approved drop-in replacement yet. Before changing U7, compare the ST4E1240DT pinout and enable truth table with the existing schematic, verify the symbol/footprint/pad mapping, confirm the RTS0 default and polarity, and check the USB-UART adapter's TX and RX voltage limits. If the transceiver is powered from +5 V, its RO output is in the 5 V logic domain; a 3.3 V-only adapter input must not be exposed to that level. Powering it from +3V3 is an option only if the board's supply-selection and interface arrangement permit it. Retain the existing local 100 nF decoupling and independently review bus termination, biasing, connector protection and cable EMC.
+
 2. **[Recommended] RS-485 direction-control default**
 
    U7's active-low receiver enable (RE) and driver enable (DE) are both controlled by RTS0. This gives the intended half-duplex behaviour if the adapter/software polarity is as expected: RTS0 low selects receive; RTS0 high selects transmit.
