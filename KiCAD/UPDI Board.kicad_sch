@@ -3551,7 +3551,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Interface_UART:MAX3072E"
+		(symbol "Interface_UART:ST4E1240"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3568,7 +3568,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "MAX3072E"
+			(property "Value" "ST4E1240"
 				(at 2.54 13.97 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3591,7 +3591,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://datasheets.maximintegrated.com/en/ds/MAX3070E-MAX3079E.pdf"
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/st4e1240.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3602,7 +3602,7 @@
 					)
 				)
 			)
-			(property "Description" "+3.3V, ±15kV ESD-Protected, Fail-Safe, Hot-Swap, RS-485/RS-422 Transceivers, SOIC-8"
+			(property "Description" "3 V to 5.5 V, 40 Mbps half-duplex RS-485 transceiver, SO-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3613,7 +3613,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Low Power Half-Duplex RS-485 RS-422 Transceiver"
+			(property "ki_keywords" "High-speed 3.3 V / 5 V RS-485 transceiver"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3635,7 +3635,7 @@
 					)
 				)
 			)
-			(symbol "MAX3072E_0_1"
+			(symbol "ST4E1240_0_1"
 				(rectangle
 					(start -7.62 12.7)
 					(end 7.62 -12.7)
@@ -3802,7 +3802,7 @@
 					)
 				)
 			)
-			(symbol "MAX3072E_1_1"
+			(symbol "ST4E1240_1_1"
 				(circle
 					(center -0.762 2.54)
 					(radius 0.508)
@@ -3905,7 +3905,7 @@
 				(pin input line
 					(at -10.16 -5.08 0)
 					(length 2.54)
-					(name "DI"
+					(name "D"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -11412,7 +11412,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
+		(lib_id "power:+Ve")
 		(at 111.76 119.38 0)
 		(unit 1)
 		(body_style 1)
@@ -11434,7 +11434,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "+Ve"
 			(at 114.3 118.1099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11467,7 +11467,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"+Ve\""
 			(at 111.76 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -11675,7 +11675,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Interface_UART:MAX3072E")
+		(lib_id "Interface_UART:ST4E1240")
 		(at 111.76 138.43 0)
 		(unit 1)
 		(body_style 1)
@@ -11697,7 +11697,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MAX3072E"
+		(property "Value" "ST4E1240"
 			(at 113.9033 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11720,7 +11720,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheets.maximintegrated.com/en/ds/MAX3070E-MAX3079E.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/st4e1240.pdf"
 			(at 111.76 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -11731,7 +11731,7 @@
 				)
 			)
 		)
-		(property "Description" "+3.3V, ±15kV ESD-Protected, Fail-Safe, Hot-Swap, RS-485/RS-422 Transceivers, SOIC-8"
+		(property "Description" "3 V to 5.5 V, 40 Mbps half-duplex RS-485 transceiver, SO-8"
 			(at 111.76 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -12250,6 +12250,354 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 127 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1000000-0000-4000-8000-000000000001")
+		(property "Reference" "C20"
+			(at 129.54 121.9262 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.4986 1.4986)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 129.54 124.4662 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.4986 1.4986)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 127 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 127 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "code" "104"
+			(at 127 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 127 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1000000-0000-4000-8000-000000000002")
+		)
+		(pin "2"
+			(uuid "a1000000-0000-4000-8000-000000000003")
+		)
+		(instances
+			(project "UPDI Board"
+				(path "/a1000000-0000-4000-8000-000000000004"
+					(reference "C20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 76.2 143.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "a1000000-0000-4000-8000-000000000001")
+		(property "Reference" "R21"
+			(at 78.74 142.2399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 78.74 144.7799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 76.2 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 76.2 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1000000-0000-4000-8000-000000000002")
+		)
+		(pin "2"
+			(uuid "a1000000-0000-4000-8000-000000000003")
+		)
+		(instances
+			(project "UPDI Board"
+				(path "/a1000000-0000-4000-8000-000000000004"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 76.2 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1000000-0000-4000-8000-000000000001")
+		(property "Reference" "#PWR081"
+			(at 76.2 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 76.2 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 76.2 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1000000-0000-4000-8000-000000000002")
+		)
+		(instances
+			(project "UPDI Board"
+				(path "/a1000000-0000-4000-8000-000000000003"
+					(reference "#PWR081")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 127 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1000000-0000-4000-8000-000000000001")
+		(property "Reference" "#PWR082"
+			(at 127 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 127 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 127 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1000000-0000-4000-8000-000000000002")
+		)
+		(instances
+			(project "UPDI Board"
+				(path "/a1000000-0000-4000-8000-000000000003"
+					(reference "#PWR082")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 111.76 119.38) (xy 127 119.38)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000001"))
+	(wire (pts (xy 127 119.38) (xy 127 119.38)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000002"))
+	(wire (pts (xy 127 127) (xy 127 127)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000003"))
+	(wire (pts (xy 76.2 135.89) (xy 76.2 139.7)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000004"))
+	(junction (at 76.2 135.89) (diameter 0) (color 0 0 0 0) (uuid "a2000000-0000-4000-8000-000000000005"))
+
 	(sheet_instances
 		(path "/"
 			(page "1")
