@@ -3,20 +3,20 @@
 [![License: CC BY-NC-SA](https://img.shields.io/badge/License-CC_BY--NC--SA-purple.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Hardware: CERN-OHL-S](https://img.shields.io/badge/License-CERN--OHL--S--2.0-purple)](https://gitlab.com/ohwr/project/cernohl/-/wikis/uploads/819d71bea3458f71fba6cf4fb0f2de6b/cern_ohl_s_v2.txt)
 
-This is a KiCad PCB that breaks out a common USB‑to‑TTL serial adapter (often sold as a “USB to TTL Serial Communication Conversion Module”) into UPDI, UART, and RS‑485 interfaces. The board is meant to sit between your USB adapter and targets such I am using it with my ROV project.
+This is a KiCad PCB that breaks out a common USB‑to‑TTL serial adapter (often sold as a “USB to TTL Serial Communication Conversion Module”) into UPDI, UART, and RS‑485 interfaces. The board is intended to sit between a USB-to-TTL serial adapter and the target hardware. I am using it with my ROV project.
 
 ## UART TX/RX swapping (poka‑yoke)
 
-Getting UART TX and RX the wrong way round is easy at design time and painful to fix once the board is built. I have implemented a [poka‑yoke](https://en.wikipedia.org/wiki/Poka-yoke) crossover: two solder bridges  let you route either straight‑through or swapped connections by changing which pads are bridged—no trace cuts or bodge wires. How it works and how to use it in other projects: [UART TX/RX swapping made simple](https://philipmcgaw.com/uart-tx-rx-swapping-made-simple/).
+Getting UART TX and RX the wrong way round is easy at design time and painful to fix once the board is built. I have implemented a [poka‑yoke](https://en.wikipedia.org/wiki/Poka-yoke) crossover: two solder bridges let you route either straight‑through or swapped connections by changing which pads are bridged—no trace cuts or bodge wires. How it works and how to use it in other projects: [UART TX/RX swapping made simple](https://philipmcgaw.com/uart-tx-rx-swapping-made-simple/).
 
 ## License
 
  * Hardware design files in this repository are licensed under the **[CERN Open Hardware Licence v2 — Strongly Reciprocal (CERN-OHL-S-2.0)](https://gitlab.com/ohwr/project/cernohl/-/wikis/uploads/819d71bea3458f71fba6cf4fb0f2de6b/cern_ohl_s_v2.txt)**, an open source hardware license recommended by the [Open Source Hardware Association (OSHWA)](https://oshwa.org/).
- * Software files in this repository are licensed under the **[Creatice Commons - Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)**
+ * Software files in this repository are licensed under the **[Creative Commons - Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)**
 
 - **Copyright:** [Philip McGaw](https://philipmcgaw.com/)
 
-You may use, study, modify, and redistribute the sorcecode, schematic and PCB layout under those terms. **Derivative designs must be released under the same license(s).** If you share the design or boards built from it, include a link to the licenses.
+You may use, study, modify, and redistribute the source code, schematic and PCB layout under those terms. **Derivative designs must be released under the same license(s).** If you share the design or boards built from it, include a link to the licenses.
 
 ## Related links
 
@@ -24,7 +24,7 @@ You may use, study, modify, and redistribute the sorcecode, schematic and PCB la
 - [UART TX/RX swapping made simple](https://philipmcgaw.com/uart-tx-rx-swapping-made-simple/) — poka‑yoke UART symbol and footprints used on this board
 - [KiCad](https://www.kicad.org/) — PCB design software
 
-## Design review — 13 December 2026
+## Design review — 13 December 2026 (updated 20 December 2026)
 
 This review records an engineering review of the current KiCad schematic and PCB layout. It is a design review, not a claim that the assembled board has been electrically tested. Confirm the points below against the final schematic, component datasheets, and the intended USB-to-UART adapter before manufacture.
 
@@ -32,11 +32,11 @@ This review records an engineering review of the current KiCad schematic and PCB
 
 The overall concept is sound: a common USB-to-TTL serial adapter is broken out to UPDI, two UART interfaces, and an RS-485 interface. The solder-selectable TX/RX crossover is a useful poka-yoke feature. The UPDI single-wire interface and shared UART resources are reasonable for a compact development/programming board.
 
-The board does not need a wholesale redesign. The critical issue is the original RS-485 transceiver's supply incompatibility; the review now identifies a 5 V replacement candidate, subject to schematic/PCB verification and confirmation of RS availability.
+The board does not need a wholesale redesign. The original RS-485 transceiver's supply incompatibility has been addressed at the component-selection level: ST4E1240DT is the preferred dual-supply candidate. The schematic and PCB have not yet been updated to implement or verify that change, so the hardware action remains open.
 
 ### Findings and actions
 
-1. **[Critical — component selection] Replace MAX3072E with ST4E1240DT (preferred candidate)**
+1. **[Resolved in principle — component selection; schematic action outstanding] Replace MAX3072E with ST4E1240DT**
 
    The MAX3072E is a 3.3 V RS-485 transceiver; its specified operating supply is 3.3 V ±10 %. The current design connects its VCC pin to +5 V, which is outside its operating specification. Do not power the MAX3072E from +5 V.
 
@@ -72,25 +72,25 @@ The board does not need a wholesale redesign. The critical issue is the original
 
    R18 and R19 provide symmetrical 10 Ω series resistance in the A and B lines. Retain them provisionally and validate signal quality at the intended baud rate with the actual bench cable and connected equipment. Set the baud rate according to the transducer protocol, cable length, topology, and measured signal integrity.
 
-5. **[Important] UART voltage levels are not selected by JP3**
+6. **[Important] UART voltage levels are not selected by JP3**
 
    JP3 selects the target +Ve supply from +5 V or +3V3. It does not level-shift the UART TX/RX signals. The adapter's actual UART I/O voltage must be compatible with the target device.
 
    In particular, check the voltage presented to RX1 by the target UPDI line. The 470 Ω series resistor is not a logic-level translator and must not be treated as over-voltage protection. Confirm the target pin's input limits and the adapter's I/O levels for both 3.3 V and 5 V target configurations.
 
-6. **[Important] External supply and USB-adapter power interaction**
+7. **[Important] External supply and USB-adapter power interaction**
 
    J16 exposes the +5 V, +Ve, and +3V3 rails, while the adapter headers also expose adapter supply rails. Applying an external supply at J16 while the USB-TTL adapter is also powering those rails could parallel supplies or back-feed the adapter.
 
    Define and document the permitted power-source arrangements. Ensure that external and USB-derived supplies cannot unintentionally drive one another; use explicit source selection or suitable power isolation/ORing if simultaneous connection is possible. Also define the available current and protection for the +5 V rail brought out at the RS-485 connector.
 
-7. **[Documentation] UPDI connector pinout**
+8. **[Documentation] UPDI connector pinout**
 
    J1 uses the familiar six-pin UPDI header positions for UPDI, target VCC, and GND, but pins 3, 4, and 5 are repurposed for the feedback LED and UART0 signals. The standard Microchip six-pin UPDI header defines pins 3, 4, and 5 as no-connect.
 
    This is a valid custom extension, but label it clearly as a non-standard/extended UPDI header. Check that any programmer cable or connected hardware leaves those additional pins undriven and will not conflict with the UART/LED circuitry.
 
-8. **[Known design limitation — not required for intended use] No high-voltage UPDI activation**
+9. **[Known design limitation — not required for intended use] No high-voltage UPDI activation**
 
    This board implements normal UPDI signalling only. It does not generate the high-voltage activation pulse required by some AVR UPDI devices/configurations to recover the interface after the UPDI pin has been repurposed or the relevant fuse configuration has disabled normal UPDI entry.
 
@@ -98,7 +98,7 @@ The board does not need a wholesale redesign. The critical issue is the original
 
    Keep this limitation visible in the project documentation so that users do not assume the interface provides full UPDI recovery capability.
 
-9. **[Usage note] Shared UART resources**
+10. **[Usage note] Shared UART resources**
 
    UART0 is shared between the external UART0 connector, the RS-485 transceiver, and the J1 crossover path. UART1 is shared between the external UART1 connector and the UPDI interface. These are alternative uses of the same serial resources, not independent interfaces that can all operate concurrently. Make this explicit in the connector/use documentation.
 
@@ -127,7 +127,9 @@ This assessment assumes the diode orientation and resistor connections match the
 
 ### References
 
-- [Texas Instruments SN65HVD485E product information and datasheet](https://www.ti.com/product/SN65HVD485E)
+- [STMicroelectronics ST4E1240 datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf) — preferred replacement candidate.
+- [RS Components — ST4E1240DT, stock number 152-175](https://uk.rs-online.com/web/p/line-interface-ics/0152175)
+- [Texas Instruments SN65HVD485E product information and datasheet](https://www.ti.com/product/SN65HVD485E) — alternative 5 V-only device.
 - [RS Components — SN65HVD485EDR, stock number 814-3830](https://uk.rs-online.com/web/p/line-interface-ics/0389170)
 - [Analog Devices MAX3072E product information and datasheet](https://www.analog.com/en/products/max3072e.html) — original device reviewed; not suitable for the +5 V connection shown.
 - [Microchip AN2519 — UPDI](https://ww1.microchip.com/downloads/en/Appnotes/AN2519-Getting-Started-with-Atmel-START-and-UPDI-DS00002519.pdf)
