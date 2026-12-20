@@ -58,15 +58,19 @@ The board does not need a wholesale redesign. The critical issue is the original
 
 3. **[Configuration] RS-485 termination**
 
-   R17 provides a fixed 120 Ω termination across A and B. This is appropriate when this board is at a physical end of the RS-485 trunk. If the board may be connected mid-bus, make the termination selectable or leave it unpopulated. A bus should normally have termination only at its two physical ends.
+   R17 provides a fixed 120 Ω termination across A and B. This is appropriate when this board is at a physical end of the RS-485 trunk. If the board may be connected mid-bus, make the termination selectable or leave it unpopulated. A bus should normally have termination only at its two physical ends. The intended use is a short, temporary bench connection, so document the expected cable arrangement and fit/use the termination only when this board is at a bus end.
 
-4. **[Review in testing] RS-485 series resistors and protection**
+4. **[Recommended] Local U7 decoupling**
 
-   R18 and R19 provide symmetrical 10 Ω series resistance in the A and B lines. This is a plausible damping/protection measure, but validate signal quality at the intended baud rate and with the actual cable.
+   Add or confirm a **100 nF ceramic bypass capacitor** directly between U7 VCC and GND, placed close to the transceiver supply pins with the shortest practical connections. This is local supply decoupling and should be present regardless of whether the transceiver is powered from 3.3 V or 5 V.
 
-   There is no external TVS protection shown on the A/B connector. The SN65HVD485E's stated ±15 kV human-body-model (HBM) ESD rating is an IC-level rating; it is not equivalent to IEC cable-port ESD or surge protection. For a cable leaving the enclosure or running through a noisy ROV installation, assess suitable bus-side TVS protection and connector/cable protection.
+5. **[Scope clarification] RS-485 port protection and intended use**
 
-   The SN65HVD485E supports up to 10 Mbit/s. The intended transducer network is expected to operate much more slowly; set the actual baud rate according to the transducer protocol, cable length, topology, and measured signal integrity. The higher headline data rate does not remove the need for correct termination, biasing, and layout.
+   This board is an engineer-operated, bench-top diagnostic tool intended for temporary connections. It is not intended to be connected long-term to installed systems, building wiring, or permanent field infrastructure. On that basis, external A/B TVS protection is not a requirement for the stated use case and should not be added solely to meet an installation-level protection expectation.
+
+   The ST4E1240DT's integrated bus-pin protection remains a device feature, but it does not make the port suitable for permanent installation or remove the need for sensible bench handling. If the product's intended use changes to long cables, permanent installation, or connection to externally routed wiring, reassess ESD, surge, common-mode and transient protection at the connector.
+
+   R18 and R19 provide symmetrical 10 Ω series resistance in the A and B lines. Retain them provisionally and validate signal quality at the intended baud rate with the actual bench cable and connected equipment. Set the baud rate according to the transducer protocol, cable length, topology, and measured signal integrity.
 
 5. **[Important] UART voltage levels are not selected by JP3**
 
@@ -109,17 +113,17 @@ This assessment assumes the diode orientation and resistor connections match the
 - [ ] Replace the MAX3072E with the ST4E1240DT, subject to completion of the checks below.
 - [ ] Verify U7 symbol pin mapping, SO-8 footprint, package suffix, and PCB pad mapping against the ST4E1240DT datasheet.
 - [ ] Confirm the transceiver is powered from the same supply rail as the MCU (3.3 V or 5 V, as applicable).
-- [ ] Add/confirm local 100 nF decoupling between U7 VCC and GND.
+- [ ] Add/confirm a local 100 nF ceramic bypass capacitor directly between U7 VCC and GND, close to U7.
 - [ ] Confirm current RS Components stock and longer-term supply before production.
 - [ ] Confirm RTS0 polarity and receive-safe default state.
-- [ ] Decide whether the 120 Ω termination should be selectable.
+- [ ] Confirm whether the fixed 120 Ω termination is appropriate for the intended temporary bench topology; use it only when the board is at a bus end.
 - [ ] Check RS-485 waveform and communications with the intended cable and baud rate.
-- [ ] Decide whether external A/B TVS protection is required for the installation.
+- [ ] Keep the intended-use limitation explicit: engineer-operated bench-top diagnostic tool, temporary connections only; no external A/B TVS is required for this stated use case. Reassess protection if the use changes to permanent installation or long/external cabling.
 - [ ] Document allowed USB and external power-source combinations; check for back-feeding.
 - [ ] Confirm adapter UART logic levels against the target voltage and MCU input limits.
 - [ ] Label J1 as an extended, non-standard UPDI header.
 - [ ] Document UART0/UART1 resource sharing and the lack of high-voltage UPDI activation.
-- [ ] Perform powered bench tests before connecting the board to the ROV or other field wiring.
+- [ ] Perform powered bench tests with the intended short bench cable and connected equipment. Do not treat the board as suitable for long-term connection to an installation or field wiring.
 
 ### References
 
