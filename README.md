@@ -36,27 +36,19 @@ The board does not need a wholesale redesign. The critical issue is the original
 
 ### Findings and actions
 
-1. **[Critical — component selection] Replace MAX3072E with a 5 V-compatible transceiver**
+1. **[Critical — component selection] Replace MAX3072E with ST4E1240DT (preferred candidate)**
 
    The MAX3072E is a 3.3 V RS-485 transceiver; its specified operating supply is 3.3 V ±10 %. The current design connects its VCC pin to +5 V, which is outside its operating specification. Do not power the MAX3072E from +5 V.
 
-   To consolidate component purchasing through RS Components, the preferred candidate is the **Texas Instruments SN65HVD485EDR** (SOIC-8). It operates from 4.5 V to 5.5 V and has the conventional half-duplex RS-485 pin arrangement (R, /RE, DE, D, GND, A, B, VCC), making it a potential direct functional replacement for U7. Check the exact KiCad symbol pin mapping, footprint, package suffix, and PCB pad mapping before substitution.
+   The preferred replacement is the **STMicroelectronics ST4E1240DT** (SO-8), RS Components stock number **152-175**. It operates from 3.0 V to 5.5 V, allowing the same part to be used in both 3.3 V and 5 V designs. It is a half-duplex transceiver rated up to 40 Mbit/s, supports up to 100 nodes, and specifies ±12 kV IEC 61000-4-2 contact-discharge protection on the bus pins, plus fail-safe receiver, thermal shutdown and hot-swap features. See the [RS Components listing](https://uk.rs-online.com/web/p/line-interface-ics/0152175) and [STMicroelectronics datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf).
 
-   Key differences and considerations:
-   - 5 V supply operation is compatible with the board's +5 V rail.
-   - Maximum data rate is 10 Mbit/s; this is more than required for a low-rate transducer network, but is not a problem in itself.
-   - Receiver input loading is 1/2 unit load, supporting up to 64 standard unit loads. The intended network of up to eight transducers is within this limit, subject to the actual node loading and topology.
-   - Its ±15 kV ESD figure is human-body-model (HBM) protection, not IEC 61000-4-2 contact-discharge protection or proof of cable-surge immunity.
-   - RS Components listing identified during this review: stock number **814-3830**. The listing indicated limited/last RS stock at the time checked; confirm current availability and lifecycle before committing to production. Supplier consolidation is a preference, not evidence of long-term supply assurance.
+   The MCU and RS-485 transceiver will be powered from the same supply rail. Therefore, select the transceiver supply to match the MCU supply: 3.3 V for a 3.3 V MCU, or 5 V for a 5 V MCU. This keeps the receiver output (RO) in the MCU's logic-voltage domain; no separate RO level-shifting arrangement is required on that basis.
 
-   After substitution, provide a local 100 nF bypass capacitor directly between U7 VCC and GND, close to the device. Confirm the USB-UART adapter's logic levels are compatible with the transceiver's DI and RO pins.
+   The exact **ST4E1240DT SO-8** order code is rated **−40 °C to +85 °C**; the +125 °C rating belongs to the DFN8 ST4E1240IQT variant. RS currently displays +125 °C in one product attribute, so use the manufacturer's ordering table as authoritative.
 
+   The ST4E1240DT is the preferred cross-project candidate for the UPDI interface and Buoy common PCB, but it is not yet an approved drop-in replacement. Before changing U7, compare its pinout and enable truth table with the existing schematic, verify the KiCad symbol, SO-8 footprint and PCB pad mapping, and confirm RTS0 default state and polarity. Retain/confirm local 100 nF decoupling directly between VCC and GND. Continue to review bus termination, biasing, connector protection and cable EMC independently.
 
-   **Cross-project alternative — STMicroelectronics ST4E1240DT (RS Stock No. 152-175):** This is now the preferred candidate to evaluate for common use across the UPDI interface and the Buoy common PCB. RS lists it in SO-8, supplied as a tape of five, with a 3.0–5.5 V supply range; see the [RS Components listing](https://uk.rs-online.com/web/p/line-interface-ics/0152175) and [STMicroelectronics datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf). It is a half-duplex device rated up to 40 Mbit/s, supports up to 100 nodes, and specifies ±12 kV IEC 61000-4-2 contact-discharge protection on the bus pins, plus fail-safe receiver, thermal shutdown and hot-swap features. This provides genuine 3.3 V / 5 V supply flexibility, unlike the SN65HVD485E, which is a 5 V-only part.
-
-   The exact **ST4E1240DT SO-8** order code is rated **−40 °C to +85 °C**; the +125 °C rating belongs to the DFN8 ST4E1240IQT variant. RS currently displays +125 °C in one product attribute, so use the manufacturer's ordering table as authoritative. The buoy's −10 °C to +50 °C development target is within the SO-8 rating.
-
-   Do not treat this as an approved drop-in replacement yet. Before changing U7, compare the ST4E1240DT pinout and enable truth table with the existing schematic, verify the symbol/footprint/pad mapping, confirm the RTS0 default and polarity, and check the USB-UART adapter's TX and RX voltage limits. If the transceiver is powered from +5 V, its RO output is in the 5 V logic domain; a 3.3 V-only adapter input must not be exposed to that level. Powering it from +3V3 is an option only if the board's supply-selection and interface arrangement permit it. Retain the existing local 100 nF decoupling and independently review bus termination, biasing, connector protection and cable EMC.
+   The **TI SN65HVD485EDR** (SOIC-8, RS stock no. 814-3830) remains a possible 5 V-only alternative, but is not the preferred cross-project choice because it does not support a 3.3 V supply.
 
 2. **[Recommended] RS-485 direction-control default**
 
@@ -114,8 +106,9 @@ This assessment assumes the diode orientation and resistor connections match the
 
 ### Pre-release verification checklist
 
-- [ ] Replace the MAX3072E with the SN65HVD485EDR, or select another correctly specified 5 V-compatible transceiver.
-- [ ] Verify U7 symbol pin mapping, SOIC-8 footprint, package suffix, and PCB pad mapping against the SN65HVD485E datasheet.
+- [ ] Replace the MAX3072E with the ST4E1240DT, subject to completion of the checks below.
+- [ ] Verify U7 symbol pin mapping, SO-8 footprint, package suffix, and PCB pad mapping against the ST4E1240DT datasheet.
+- [ ] Confirm the transceiver is powered from the same supply rail as the MCU (3.3 V or 5 V, as applicable).
 - [ ] Add/confirm local 100 nF decoupling between U7 VCC and GND.
 - [ ] Confirm current RS Components stock and longer-term supply before production.
 - [ ] Confirm RTS0 polarity and receive-safe default state.
