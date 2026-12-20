@@ -7150,7 +7150,7 @@
 		)
 		(uuid "61a888ee-9ef9-468d-8cbc-26033235e428")
 	)
-	(label "UPDI"
+	(label "UPDII"
 		(at 138.43 87.63 0)
 		(effects
 			(font
@@ -7200,7 +7200,7 @@
 		)
 		(uuid "e7f72e2b-9a5f-42ce-ba6b-e101e27a1448")
 	)
-	(label "UPDI"
+	(label "UPDII"
 		(at 212.09 99.06 180)
 		(effects
 			(font
@@ -8129,7 +8129,7 @@
 			(uuid "3a87756d-b165-4fd1-8b31-e40f91565331")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR03")
 					(unit 1)
@@ -8218,7 +8218,7 @@
 			(uuid "24be14de-f2c9-4fce-8a2f-ee8815599c0c")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J14")
 					(unit 1)
@@ -8297,7 +8297,7 @@
 			(uuid "8c0c7c7a-8ea2-478a-88ae-2a99ab999c41")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR011")
 					(unit 1)
@@ -8376,7 +8376,7 @@
 			(uuid "be4954bc-1f68-454a-b5be-6e16f83b318d")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR076")
 					(unit 1)
@@ -8455,7 +8455,7 @@
 			(uuid "39377617-8c69-4c29-b1f6-72a799bde42e")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR077")
 					(unit 1)
@@ -8544,7 +8544,7 @@
 			(uuid "38660d76-6458-474c-9dbe-4eb468292b92")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J13")
 					(unit 1)
@@ -8624,7 +8624,7 @@
 			(uuid "bd5b88eb-9451-4d7e-a0ba-891826787376")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R19")
 					(unit 1)
@@ -8703,7 +8703,7 @@
 			(uuid "698561c1-c8fb-4b61-884b-73fff9389006")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR013")
 					(unit 1)
@@ -8781,7 +8781,7 @@
 			(uuid "cebe4cb2-b9ef-4eb5-9aa2-e7f8f99f6177")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR012")
 					(unit 1)
@@ -8860,7 +8860,7 @@
 			(uuid "70fd1806-edaf-4ff1-afa5-5f56820ea573")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR09")
 					(unit 1)
@@ -8949,7 +8949,7 @@
 			(uuid "1aeb3434-3fa9-41a1-981d-ca003b1db7c8")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J17")
 					(unit 1)
@@ -9040,7 +9040,7 @@
 			(uuid "8cab2496-8511-43b2-8a47-9324e5207710")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "D11")
 					(unit 1)
@@ -9133,7 +9133,7 @@
 			(uuid "7b6b79a5-2bc8-40f4-b3ae-ae50d0ca9217")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "D12")
 					(unit 1)
@@ -9212,7 +9212,7 @@
 			(uuid "7fa6b66f-d491-4026-a946-1b5e4ad887b1")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR069")
 					(unit 1)
@@ -9309,7 +9309,7 @@
 			(uuid "bd080816-2914-4246-bdfa-301397ac65d5")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J12")
 					(unit 1)
@@ -9387,7 +9387,7 @@
 			(uuid "496c12e2-228a-4780-a8f2-b98560f2db3f")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR065")
 					(unit 1)
@@ -9465,7 +9465,7 @@
 			(uuid "c6c1091b-e016-4bec-a40a-9a6e1669225c")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR071")
 					(unit 1)
@@ -9548,7 +9548,7 @@
 			(uuid "e62127dd-f76a-4154-9038-62f0931d4d16")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J16")
 					(unit 1)
@@ -9634,7 +9634,7 @@
 			(uuid "8b012e19-8354-4b81-b91e-937151ba0216")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R1")
 					(unit 1)
@@ -9713,7 +9713,7 @@
 			(uuid "28bf970c-e89a-48f0-9be3-7da48e908b47")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR075")
 					(unit 1)
@@ -9795,7 +9795,7 @@
 			(uuid "0d69f613-b245-4b6e-9a71-78c347b8bbf9")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R20")
 					(unit 1)
@@ -9874,7 +9874,7 @@
 			(uuid "eb65044e-6488-4a15-af0e-80527d787942")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR066")
 					(unit 1)
@@ -9980,7 +9980,7 @@
 			(uuid "59942e2e-2415-4064-9d5d-55ee18171b8b")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "JP3")
 					(unit 1)
@@ -10059,7 +10059,7 @@
 			(uuid "0de08174-5c45-4064-a8b1-12c7122ecc6a")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR06")
 					(unit 1)
@@ -10138,7 +10138,7 @@
 			(uuid "7923a619-9ace-475d-8f04-6da7cbe4bd87")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR064")
 					(unit 1)
@@ -10220,7 +10220,7 @@
 			(uuid "80e6c249-9656-44e6-8fb1-231e6c6ae6af")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R16")
 					(unit 1)
@@ -10299,7 +10299,7 @@
 			(uuid "e004009d-d3cf-488b-98ce-926dabf85630")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR062")
 					(unit 1)
@@ -10378,7 +10378,7 @@
 			(uuid "382859cc-8f4f-45c2-93e3-785735d8aca1")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR073")
 					(unit 1)
@@ -10410,7 +10410,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "UPDI"
+		(property "Value" "UPDII"
 			(at 156.21 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10464,7 +10464,7 @@
 			(uuid "31f083bf-ca08-480e-9832-1faba9485bb3")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J15")
 					(unit 1)
@@ -10568,7 +10568,7 @@
 			(uuid "09e8b4d7-5f5e-480b-abea-8ed117bf61e7")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "C18")
 					(unit 1)
@@ -10647,7 +10647,7 @@
 			(uuid "68ff5755-6bfc-498e-bb51-464aceb5f858")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR067")
 					(unit 1)
@@ -10726,7 +10726,7 @@
 			(uuid "2a310b8f-1a18-486d-8b6c-ee1edad9e6f6")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR07")
 					(unit 1)
@@ -10806,7 +10806,7 @@
 			(uuid "0acaa4bf-ec74-46f2-af6e-c677f2280270")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R14")
 					(unit 1)
@@ -10885,7 +10885,7 @@
 			(uuid "a3818caa-5e3d-4b7c-b07f-8193a3184249")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR072")
 					(unit 1)
@@ -10980,7 +10980,7 @@
 			(uuid "a1b16cff-92be-48ca-85f0-33177026a0b6")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J10")
 					(unit 1)
@@ -11062,7 +11062,7 @@
 			(uuid "aae5027b-1641-43ec-be79-e7fc5dc2d739")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R17")
 					(unit 1)
@@ -11092,7 +11092,7 @@
 				)
 			)
 		)
-		(property "Value" "AVR UPDI Header"
+		(property "Value" "AVR UPDII Header"
 			(at 223.52 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11154,7 +11154,7 @@
 			(uuid "954be0f1-be55-48eb-9213-5a6151228cad")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "J1")
 					(unit 1)
@@ -11247,7 +11247,7 @@
 			(uuid "8a8cbfe3-2e9d-45dc-8f17-2606228e799b")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "D13")
 					(unit 1)
@@ -11325,7 +11325,7 @@
 			(uuid "80a3400b-549a-4fa3-886c-53197602dc3e")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR068")
 					(unit 1)
@@ -11403,7 +11403,7 @@
 			(uuid "68783ce4-ff2b-4cc2-bd24-9b357e851a3e")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR061")
 					(unit 1)
@@ -11482,7 +11482,7 @@
 			(uuid "af0f1eb3-a7c1-42dd-8711-0b3d1a9fd730")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR074")
 					(unit 1)
@@ -11586,7 +11586,7 @@
 			(uuid "905ec2d1-5f9e-4aae-a7a6-edb676904f38")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "C19")
 					(unit 1)
@@ -11666,7 +11666,7 @@
 			(uuid "8401a2cf-0c87-4d0c-ac12-473a0971550a")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R18")
 					(unit 1)
@@ -11767,7 +11767,7 @@
 			(uuid "1092025d-dbed-4570-853d-2544d07d0d32")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "U7")
 					(unit 1)
@@ -11846,7 +11846,7 @@
 			(uuid "5d8861ad-0b55-4d19-93ef-75fd625cf5d7")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR02")
 					(unit 1)
@@ -11925,7 +11925,7 @@
 			(uuid "c59e12b2-1ac0-4542-b223-17a4b2bd2260")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR070")
 					(unit 1)
@@ -12004,7 +12004,7 @@
 			(uuid "049b6611-e4d2-416d-bead-2fcdb8e53638")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR080")
 					(unit 1)
@@ -12083,7 +12083,7 @@
 			(uuid "2fba8a9a-69fc-4c73-b046-26a99b652dad")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR01")
 					(unit 1)
@@ -12163,7 +12163,7 @@
 			(uuid "3a872eda-4db2-4e1e-a728-9cdc689592c1")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "R15")
 					(unit 1)
@@ -12242,7 +12242,7 @@
 			(uuid "9dda9ea7-6527-4537-8e51-5725d74329e9")
 		)
 		(instances
-			(project "UPDI Board"
+			(project "UPDII Board"
 				(path "/4b85b8a1-3b52-4af9-b3a4-471ab529b035"
 					(reference "#PWR078")
 					(unit 1)
@@ -12261,7 +12261,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a1000000-0000-4000-8000-000000000001")
+		(uuid "a2000000-0000-4000-8000-000000000001")
 		(property "Reference" "C20"
 			(at 129.54 121.9262 0)
 			(show_name no)
@@ -12340,14 +12340,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1000000-0000-4000-8000-000000000002")
+			(uuid "a2000000-0000-4000-8000-000000000002")
 		)
 		(pin "2"
-			(uuid "a1000000-0000-4000-8000-000000000003")
+			(uuid "a2000000-0000-4000-8000-000000000003")
 		)
 		(instances
-			(project "UPDI Board"
-				(path "/a1000000-0000-4000-8000-000000000004"
+			(project "UPDII Board"
+				(path "/a6000000-0000-4000-8000-000000000004"
 					(reference "C20")
 					(unit 1)
 				)
@@ -12363,9 +12363,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a1000000-0000-4000-8000-000000000001")
+		(uuid "a3000000-0000-4000-8000-000000000001")
 		(property "Reference" "R21"
 			(at 78.74 142.2399 0)
 			(show_name no)
@@ -12422,14 +12422,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1000000-0000-4000-8000-000000000002")
+			(uuid "a3000000-0000-4000-8000-000000000002")
 		)
 		(pin "2"
-			(uuid "a1000000-0000-4000-8000-000000000003")
+			(uuid "a3000000-0000-4000-8000-000000000003")
 		)
 		(instances
-			(project "UPDI Board"
-				(path "/a1000000-0000-4000-8000-000000000004"
+			(project "UPDII Board"
+				(path "/a3000000-0000-4000-8000-000000000004"
 					(reference "R21")
 					(unit 1)
 				)
@@ -12447,7 +12447,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a1000000-0000-4000-8000-000000000001")
+		(uuid "a4000000-0000-4000-8000-000000000001")
 		(property "Reference" "#PWR081"
 			(at 76.2 153.67 0)
 			(hide yes)
@@ -12503,11 +12503,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1000000-0000-4000-8000-000000000002")
+			(uuid "a4000000-0000-4000-8000-000000000002")
 		)
 		(instances
-			(project "UPDI Board"
-				(path "/a1000000-0000-4000-8000-000000000003"
+			(project "UPDII Board"
+				(path "/a4000000-0000-4000-8000-000000000003"
 					(reference "#PWR081")
 					(unit 1)
 				)
@@ -12525,7 +12525,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a1000000-0000-4000-8000-000000000001")
+		(uuid "a5000000-0000-4000-8000-000000000001")
 		(property "Reference" "#PWR082"
 			(at 127 133.35 0)
 			(hide yes)
@@ -12581,22 +12581,22 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1000000-0000-4000-8000-000000000002")
+			(uuid "a5000000-0000-4000-8000-000000000002")
 		)
 		(instances
-			(project "UPDI Board"
-				(path "/a1000000-0000-4000-8000-000000000003"
+			(project "UPDII Board"
+				(path "/a5000000-0000-4000-8000-000000000003"
 					(reference "#PWR082")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 111.76 119.38) (xy 127 119.38)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000001"))
-	(wire (pts (xy 127 119.38) (xy 127 119.38)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000002"))
-	(wire (pts (xy 127 127) (xy 127 127)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000003"))
+	(wire (pts (xy 111.76 119.38) (xy 127 119.38)) (stroke (width 0) (type default)) (uuid "a6000000-0000-4000-8000-000000000001"))
+	(wire (pts (xy 127 119.38) (xy 127 120.65)) (stroke (width 0) (type default)) (uuid "a6000000-0000-4000-8000-000000000002"))
+	(wire (pts (xy 127 125.73) (xy 127 127)) (stroke (width 0) (type default)) (uuid "a6000000-0000-4000-8000-000000000003"))
 	(wire (pts (xy 76.2 135.89) (xy 76.2 139.7)) (stroke (width 0) (type default)) (uuid "a2000000-0000-4000-8000-000000000004"))
-	(junction (at 76.2 135.89) (diameter 0) (color 0 0 0 0) (uuid "a2000000-0000-4000-8000-000000000005"))
+	(junction (at 76.2 135.89) (diameter 0) (color 0 0 0 0) (uuid "a6000000-0000-4000-8000-000000000005"))
 
 	(sheet_instances
 		(path "/"
