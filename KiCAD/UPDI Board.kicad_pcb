@@ -145,7 +145,7 @@
 				)
 			)
 		)
-		(property "Value" "MAX3072E"
+		(property "Value" "ST4E1240"
 			(at 0 3.4 0)
 			(layer "F.Fab")
 			(uuid "a23ab91d-a748-4680-9687-09051220078c")
