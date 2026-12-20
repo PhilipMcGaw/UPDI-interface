@@ -102,6 +102,32 @@ The board does not need a wholesale redesign. The RS-485 transceiver has been ch
 
    UART0 is shared between the external UART0 connector, the RS-485 transceiver, and the J1 crossover path. UART1 is shared between the external UART1 connector and the UPDI interface. These are alternative uses of the same serial resources, not independent interfaces that can all operate concurrently. Make this explicit in the connector/use documentation.
 
+
+11. **[Agreed design change — schematic and PCB implementation outstanding] RJ45 engineering connector and isolated target supply**
+
+   Add an 8P8C connector as a proprietary engineering cable interface only. It is **not Ethernet**: do not fit Ethernet magnetics, enable PoE, or connect it to network equipment. Mark the connector and nearby silkscreen clearly as **ENGINEERING — NOT ETHERNET**. Use a straight-through cable.
+
+   Agreed pin assignment:
+
+   | Pin | Signal |
+   | --- | --- |
+   | 1 | UPDI |
+   | 2 | GND |
+   | 3 | RS-485 A |
+   | 4 | GND |
+   | 5 | +VSW_OUT (JP3-selected, Schottky isolated) |
+   | 6 | RS-485 B |
+   | 7 | UART TX |
+   | 8 | UART RX |
+
+   Pins 3 and 6 form the RS-485 pair. Pins 2 and 4 are both ground. Pin 5 carries the JP3-selected nominal 3.3 V or 5 V supply, less the Schottky forward voltage. UART and UPDI logic levels are not level-shifted by this connector; verify compatibility with the connected target.
+
+   Fit a **Vishay SS14-E3/61T** series Schottky diode, SMA package, RS Components stock number **638-7915**. Connect its anode to JP3-selected **+VSW** and its cathode to RJ45 pin 5 (**+VSW_OUT**). U7 and the UPDI-interface's own circuitry remain connected directly to +VSW, upstream of this diode. This arrangement allows the interface to source the external target but blocks positive supply back-feed from the target through pin 5.
+
+   The external supply output is intended for boards drawing up to approximately **350–400 mA**. The SS14's 1 A average forward-current rating provides current margin; confirm forward drop, diode dissipation, PCB copper/thermal conditions, and the actual USB adapter's available current during detailed design and bench testing. The diode drop is accepted: pin 5 is a nominal JP3-selected supply, not a regulated 3.3 V/5 V output.
+
+   This diode isolates only the positive supply conductor. Review signal-pin paths for phantom powering when either board is unpowered. The 400 mA external load must be included in the total USB current budget alongside the interface's own consumption.
+
 ### UPDI interface assessment
 
 The passive UART-to-UPDI arrangement using the Schottky diode and series resistors is a sensible way to combine transmit and receive paths for a single-wire, half-duplex UPDI connection. The diode arrangement allows the transmit path to pull the UPDI line low while preventing the adapter's TX-high state from directly driving the line high; the receive path senses the target line through its series resistance.
@@ -128,6 +154,9 @@ This assessment assumes the diode orientation and resistor connections match the
 - [ ] Confirm adapter UART logic levels against the target voltage and MCU input limits.
 - [ ] Label J1 as an extended, non-standard UPDI header.
 - [ ] Document UART0/UART1 resource sharing and the lack of high-voltage UPDI activation.
+- [ ] Add the 8P8C engineering connector with the agreed pinout; label it "ENGINEERING — NOT ETHERNET".
+- [ ] Add Vishay SS14-E3/61T (RS 638-7915) in series from JP3 +VSW to RJ45 pin 5, anode towards JP3 and cathode towards the connector; keep U7 powered upstream of the diode.
+- [ ] Verify the 350–400 mA external-load case, diode drop/dissipation, USB adapter current budget, and signal-pin phantom-power paths.
 - [ ] Perform powered bench tests with the intended short bench cable and connected equipment. Do not treat the board as suitable for long-term connection to an installation or field wiring.
 
 ### References
