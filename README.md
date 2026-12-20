@@ -32,37 +32,37 @@ This review records an engineering review of the current KiCad schematic and PCB
 
 The overall concept is sound: a common USB-to-TTL serial adapter is broken out to UPDI, two UART interfaces, and an RS-485 interface. The solder-selectable TX/RX crossover is a useful poka-yoke feature. The UPDI single-wire interface and shared UART resources are reasonable for a compact development/programming board.
 
-The board does not need a wholesale redesign. The original RS-485 transceiver's supply incompatibility has been addressed at the component-selection level: ST4E1240DT is the preferred dual-supply candidate. The schematic and PCB have not yet been updated to implement or verify that change, so the hardware action remains open.
+The board does not need a wholesale redesign. The RS-485 transceiver has been changed in the schematic to the STMicroelectronics ST4E1240 device, and the PCB footprint value has also been updated. The schematic now uses the JP3-selected +VSW rail for U7, includes local 100 nF decoupling, provides an RTS0 pull-down for a receive-safe default, and shows a normally bridged 120 Ω termination link. The PCB layout has not yet been updated to implement the revised JP3 supply arrangement or add JP4, and electrical/visual validation remains outstanding.
 
 ### Findings and actions
 
-1. **[Resolved in principle — component selection; schematic action outstanding] Replace MAX3072E with ST4E1240DT**
+1. **[Schematic updated — PCB and verification outstanding] Replace MAX3072E with ST4E1240DT**
 
    The MAX3072E is a 3.3 V RS-485 transceiver; its specified operating supply is 3.3 V ±10 %. The current design connects its VCC pin to +5 V, which is outside its operating specification. Do not power the MAX3072E from +5 V.
 
-   The preferred replacement is the **STMicroelectronics ST4E1240DT** (SO-8), RS Components stock number **152-175**. It operates from 3.0 V to 5.5 V, allowing the same part to be used in both 3.3 V and 5 V designs. It is a half-duplex transceiver rated up to 40 Mbit/s, supports up to 100 nodes, and specifies ±12 kV IEC 61000-4-2 contact-discharge protection on the bus pins, plus fail-safe receiver, thermal shutdown and hot-swap features. See the [RS Components listing](https://uk.rs-online.com/web/p/line-interface-ics/0152175) and [STMicroelectronics datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf).
+   The selected replacement is the **STMicroelectronics ST4E1240DT** (SO-8), RS Components stock number **152-175**. It operates from 3.0 V to 5.5 V, allowing the same part to be used in both 3.3 V and 5 V designs. It is a half-duplex transceiver rated up to 40 Mbit/s, supports up to 100 nodes, and specifies ±12 kV IEC 61000-4-2 contact-discharge protection on the bus pins, plus fail-safe receiver, thermal shutdown and hot-swap features. See the [RS Components listing](https://uk.rs-online.com/web/p/line-interface-ics/0152175) and [STMicroelectronics datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf).
 
-   The MCU and RS-485 transceiver will be powered from the same supply rail. Therefore, select the transceiver supply to match the MCU supply: 3.3 V for a 3.3 V MCU, or 5 V for a 5 V MCU. This keeps the receiver output (RO) in the MCU's logic-voltage domain; no separate RO level-shifting arrangement is required on that basis.
+   The schematic now connects U7 VCC to the JP3-selected +VSW rail. Select JP3 to match the target MCU supply: 3.3 V for a 3.3 V MCU, or 5 V for a 5 V MCU. This keeps the receiver output (RO) in the MCU's logic-voltage domain; no separate RO level-shifting arrangement is required on that basis.
 
    The exact **ST4E1240DT SO-8** order code is rated **−40 °C to +85 °C**; the +125 °C rating belongs to the DFN8 ST4E1240IQT variant. RS currently displays +125 °C in one product attribute, so use the manufacturer's ordering table as authoritative.
 
-   The ST4E1240DT is the preferred cross-project candidate for the UPDI interface and Buoy common PCB, but it is not yet an approved drop-in replacement. Before changing U7, compare its pinout and enable truth table with the existing schematic, verify the KiCad symbol, SO-8 footprint and PCB pad mapping, and confirm RTS0 default state and polarity. Retain/confirm local 100 nF decoupling directly between VCC and GND. Continue to review bus termination, biasing, connector protection and cable EMC independently.
+   The ST4E1240DT is now the selected common transceiver for this interface and the Buoy common PCB. The schematic symbol has been changed to ST4E1240 and U7 VCC follows +VSW. The PCB footprint value is also ST4E1240, but the PCB still needs review and update. The symbol/footprint pin mapping, exact package suffix, and PCB pad-to-net mapping must be checked against the datasheet before manufacture. Local 100 nF decoupling is present in the schematic. Continue to review bus termination, biasing, connector protection and cable EMC independently.
 
-   The **TI SN65HVD485EDR** (SOIC-8, RS stock no. 814-3830) remains a possible 5 V-only alternative, but is not the preferred cross-project choice because it does not support a 3.3 V supply.
+   Supplier policy for this project is RS Components first, Farnell second. Do not introduce a third supplier without a compelling, explicitly justified reason.
 
-2. **[Recommended] RS-485 direction-control default**
+2. **[Schematic updated — host polarity verification outstanding] RS-485 direction-control default**
 
    U7's active-low receiver enable (RE) and driver enable (DE) are both controlled by RTS0. This gives the intended half-duplex behaviour if the adapter/software polarity is as expected: RTS0 low selects receive; RTS0 high selects transmit.
 
-   Add a pull-down (for example, 10 kΩ) to RTS0 so the transceiver defaults to receive with its driver disabled while the adapter is disconnected, resetting, or not actively driving the control line. Confirm RTS polarity in the host software.
+   A 10 kΩ pull-down (R21) has been added to RTS0 in the schematic. This makes the intended hardware default receive, with the driver disabled, while the adapter is disconnected, resetting, or not actively driving the control line. Confirm RTS polarity in the host software and verify the physical PCB implementation.
 
-3. **[Configuration] RS-485 termination**
+3. **[Schematic updated — PCB implementation outstanding] RS-485 termination**
 
-   R17 provides a fixed 120 Ω termination across A and B. This is appropriate when this board is at a physical end of the RS-485 trunk. If the board may be connected mid-bus, make the termination selectable or leave it unpopulated. A bus should normally have termination only at its two physical ends. The intended use is a short, temporary bench connection, so document the expected cable arrangement and fit/use the termination only when this board is at a bus end.
+   R17 provides 120 Ω termination across A and B. JP4 is now shown in the schematic as a normally bridged solder jumper; cut the bridge to disconnect termination when the board is not at a physical end of the RS-485 trunk. A bus should normally have termination only at its two physical ends. The PCB has not yet been updated to add/verify JP4, so this action is not complete at board-layout level. The intended use is a short, temporary bench connection.
 
-4. **[Recommended] Local U7 decoupling**
+4. **[Schematic updated — placement verification outstanding] Local U7 decoupling**
 
-   Add or confirm a **100 nF ceramic bypass capacitor** directly between U7 VCC and GND, placed close to the transceiver supply pins with the shortest practical connections. This is local supply decoupling and should be present regardless of whether the transceiver is powered from 3.3 V or 5 V.
+   A **100 nF ceramic bypass capacitor (C20)** is present between U7 VCC and GND in the schematic. Confirm its PCB placement is close to the transceiver supply pins with short connections. This is local supply decoupling and should be present regardless of whether the transceiver is powered from 3.3 V or 5 V.
 
 5. **[Scope clarification] RS-485 port protection and intended use**
 
@@ -70,7 +70,7 @@ The board does not need a wholesale redesign. The original RS-485 transceiver's 
 
    The ST4E1240DT's integrated bus-pin protection remains a device feature, but it does not make the port suitable for permanent installation or remove the need for sensible bench handling. If the product's intended use changes to long cables, permanent installation, or connection to externally routed wiring, reassess ESD, surge, common-mode and transient protection at the connector.
 
-   R18 and R19 provide symmetrical 10 Ω series resistance in the A and B lines. Retain them provisionally and validate signal quality at the intended baud rate with the actual bench cable and connected equipment. Set the baud rate according to the transducer protocol, cable length, topology, and measured signal integrity.
+   R18 and R19 provide symmetrical 10 Ω series resistance in the A and B lines. Retain them provisionally and validate signal quality at the intended baud rate with the actual bench cable and connected equipment. The UPDI-interface RS-485 link must operate at the same baud rate as the Buoy common PCB or slower; it must never exceed the buoy's configured rate. The buoy's current maximum/default is 115,200 baud. Set the actual rate according to the connected device protocol, cable length, topology, and measured signal integrity.
 
 6. **[Important] UART voltage levels are not selected by JP3**
 
@@ -110,14 +110,19 @@ This assessment assumes the diode orientation and resistor connections match the
 
 ### Pre-release verification checklist
 
-- [ ] Replace the MAX3072E with the ST4E1240DT, subject to completion of the checks below.
-- [ ] Verify U7 symbol pin mapping, SO-8 footprint, package suffix, and PCB pad mapping against the ST4E1240DT datasheet.
-- [ ] Confirm the transceiver is powered from the same supply rail as the MCU (3.3 V or 5 V, as applicable).
-- [ ] Add/confirm a local 100 nF ceramic bypass capacitor directly between U7 VCC and GND, close to U7.
-- [ ] Confirm current RS Components stock and longer-term supply before production.
-- [ ] Confirm RTS0 polarity and receive-safe default state.
-- [ ] Confirm whether the fixed 120 Ω termination is appropriate for the intended temporary bench topology; use it only when the board is at a bus end.
-- [ ] Check RS-485 waveform and communications with the intended cable and baud rate.
+- [x] Replace MAX3072E with ST4E1240 in the schematic; update the PCB footprint value to ST4E1240.
+- [ ] Verify U7 symbol pin mapping, SO-8 footprint, exact ST4E1240DT package suffix, and PCB pad-to-net mapping against the manufacturer datasheet.
+- [x] Connect U7 VCC to the JP3-selected +VSW rail in the schematic so it can match the target MCU supply.
+- [x] Add/confirm C20, 100 nF, between U7 VCC and GND in the schematic.
+- [ ] Verify C20 placement and routing on the PCB.
+- [ ] Confirm current RS Components stock and longer-term supply before production; Farnell is the only routine alternative supplier.
+- [x] Add R21 pull-down to RTS0 in the schematic for a receive-safe hardware default.
+- [ ] Confirm RTS0 polarity in host software and verify the PCB implementation.
+- [x] Configure JP4 as a normally bridged 120 Ω termination link in the schematic.
+- [ ] Add/update JP4 on the PCB and verify its connection to R17 and the A/B bus.
+- [ ] Verify JP3 PCB pads, +5 V/+3V3 selection, and +VSW routing to U7 and the target supply.
+- [ ] Confirm the 120 Ω termination is enabled only when this board is at a physical bus end.
+- [ ] Check RS-485 waveform and communications with the intended cable and baud rate; the UPDI-interface baud rate must be no higher than the buoy's configured rate.
 - [ ] Keep the intended-use limitation explicit: engineer-operated bench-top diagnostic tool, temporary connections only; no external A/B TVS is required for this stated use case. Reassess protection if the use changes to permanent installation or long/external cabling.
 - [ ] Document allowed USB and external power-source combinations; check for back-feeding.
 - [ ] Confirm adapter UART logic levels against the target voltage and MCU input limits.
@@ -127,10 +132,8 @@ This assessment assumes the diode orientation and resistor connections match the
 
 ### References
 
-- [STMicroelectronics ST4E1240 datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf) — preferred replacement candidate.
+- [STMicroelectronics ST4E1240 datasheet](https://www.st.com/resource/en/datasheet/st4e1240.pdf) — selected common transceiver; confirm the exact DT SO-8 ordering code.
 - [RS Components — ST4E1240DT, stock number 152-175](https://uk.rs-online.com/web/p/line-interface-ics/0152175)
-- [Texas Instruments SN65HVD485E product information and datasheet](https://www.ti.com/product/SN65HVD485E) — alternative 5 V-only device.
-- [RS Components — SN65HVD485EDR, stock number 814-3830](https://uk.rs-online.com/web/p/line-interface-ics/0389170)
 - [Analog Devices MAX3072E product information and datasheet](https://www.analog.com/en/products/max3072e.html) — original device reviewed; not suitable for the +5 V connection shown.
 - [Microchip AN2519 — UPDI](https://ww1.microchip.com/downloads/en/Appnotes/AN2519-Getting-Started-with-Atmel-START-and-UPDI-DS00002519.pdf)
 - [Microchip AVR UPDI documentation](https://onlinedocs.microchip.com/)
