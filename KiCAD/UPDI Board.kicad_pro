@@ -487,6 +487,7 @@
       "pin_to_pin": "error",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -597,91 +598,22 @@
       "+5V": [
         "1 oz - 1 A"
       ],
-      "+5V_Mid": [
-        "1 oz - 2 A"
-      ],
-      "+5V_Up": [
-        "1 oz - 2 A"
+      "+VSW_OUT": [
+        "1 oz - 1 A"
       ],
       "+Ve": [
         "1 oz - 1 A"
       ],
-      "/3V3": [
-        "PCBway min 1 oz "
-      ],
-      "/5V": [
-        "PCBway min 1 oz "
-      ],
       "/A": [
         "PCBway min 1 oz "
       ],
-      "/A10{slash}D10": [
-        "PCBway min 1 oz "
-      ],
-      "/A3": [
-        "PCBway min 1 oz "
-      ],
-      "/A4_SDA": [
-        "PCBway min 1 oz "
-      ],
-      "/A5_SCL": [
-        "PCBway min 1 oz "
-      ],
-      "/A8{slash}D8": [
-        "PCBway min 1 oz "
-      ],
-      "/A9{slash}D9": [
-        "PCBway min 1 oz "
-      ],
       "/B": [
-        "PCBway min 1 oz "
-      ],
-      "/Builtin_LED": [
         "PCBway min 1 oz "
       ],
       "/DTR0": [
         "PCBway min 1 oz "
       ],
       "/DTR1": [
-        "PCBway min 1 oz "
-      ],
-      "/Data_A": [
-        "PCBway min 1 oz "
-      ],
-      "/Data_B": [
-        "PCBway min 1 oz "
-      ],
-      "/LED+_L": [
-        "1 oz - 2 A"
-      ],
-      "/LED+_U": [
-        "1 oz - 2 A"
-      ],
-      "/LED-_L": [
-        "1 oz - 2 A"
-      ],
-      "/LED-_U": [
-        "1 oz - 2 A"
-      ],
-      "/LED_PWM": [
-        "PCBway min 1 oz "
-      ],
-      "/LED_SW": [
-        "1 oz - 2 A"
-      ],
-      "/NeoPixle": [
-        "PCBway min 1 oz "
-      ],
-      "/Neo_Mid": [
-        "PCBway min 1 oz "
-      ],
-      "/Neo_Up": [
-        "PCBway min 1 oz "
-      ],
-      "/PWM": [
-        "PCBway min 1 oz "
-      ],
-      "/RESET": [
         "PCBway min 1 oz "
       ],
       "/RTS0": [
@@ -699,30 +631,6 @@
       "/RX1": [
         "PCBway min 1 oz "
       ],
-      "/SCL": [
-        "PCBway min 1 oz "
-      ],
-      "/SDA": [
-        "PCBway min 1 oz "
-      ],
-      "/SERIAL_DIR": [
-        "PCBway min 1 oz "
-      ],
-      "/SERIAL_RX": [
-        "PCBway min 1 oz "
-      ],
-      "/SERIAL_TX": [
-        "PCBway min 1 oz "
-      ],
-      "/STATUS": [
-        "PCBway min 1 oz "
-      ],
-      "/STATUS_LED": [
-        "PCBway min 1 oz "
-      ],
-      "/Status{slash}Temp": [
-        "PCBway min 1 oz "
-      ],
       "/TX0": [
         "PCBway min 1 oz "
       ],
@@ -735,28 +643,10 @@
       "/UPDI": [
         "PCBway min 1 oz "
       ],
-      "/Vmeasure": [
-        "PCBway min 1 oz "
-      ],
-      "/XTAL1": [
-        "PCBway min 1 oz "
-      ],
-      "/XTAL2": [
-        "PCBway min 1 oz "
-      ],
       "GND": [
         "1 oz - 1 A"
       ],
-      "GND_Mid": [
-        "1 oz - 2 A"
-      ],
-      "Net-(D10-A)": [
-        "PCBway min 1 oz "
-      ],
       "Net-(D11-K)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D12-A)": [
         "PCBway min 1 oz "
       ],
       "Net-(D12-K)": [
@@ -768,70 +658,13 @@
       "Net-(D13-K)": [
         "PCBway min 1 oz "
       ],
-      "Net-(D3-A)": [
+      "Net-(JP4-B)": [
         "PCBway min 1 oz "
       ],
-      "Net-(D3-K)": [
+      "Net-(U7-A)": [
         "PCBway min 1 oz "
       ],
-      "Net-(D4-A)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D5-A)": [
-        "1 oz - 2 A"
-      ],
-      "Net-(D6-A)": [
-        "1 oz - 2 A"
-      ],
-      "Net-(D6-DIN)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D6-DO)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D7-DO)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D8-DO)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(J10-Pin_2)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(J13-Pin_2)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(J13-Pin_3)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(J5-Pin_3)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(J9-Pin_3)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(J9-Pin_5)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(U1-CTRL)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(U3-BST)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(U3-SW)": [
-        "1 oz - 2 A"
-      ],
-      "Net-(U5-AREF)": [
-        "PCBway min 1 oz "
-      ],
-      "V_in": [
-        "1 oz - 2 A"
-      ],
-      "V_in_Mid": [
-        "1 oz - 2 A"
-      ],
-      "unconnected-(U2-A8{slash}D8_MOSI-Pad11)": [
+      "Net-(U7-B)": [
         "PCBway min 1 oz "
       ]
     },
@@ -1124,7 +957,7 @@
         "uuid": "4b85b8a1-3b52-4af9-b3a4-471ab529b035"
       }
     ],
-    "used_designators": "R20,D13,#PWR79-80",
+    "used_designators": "#PWR14-21,#PWR79-80,#PWR83-84,D13,J19,R20",
     "variants": []
   },
   "sheets": [
