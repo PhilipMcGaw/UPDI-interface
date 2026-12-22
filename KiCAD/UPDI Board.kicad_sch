@@ -6519,17 +6519,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "TODO J18: Update footprint for Amphenol 54602-908LF (RS 182-3029). Verify against manufacturer drawing and confirm tab-down orientation before assigning."
-		(exclude_from_sim no)
-		(at 226.06 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "b81a0c9d-37a4-4a5e-9e1d-4d6f91a3c21e")
-	)
 	(text "Poka Yoke footprint can be removed when \nconfirmed pins are the right way round"
 		(exclude_from_sim no)
 		(at 121.92 114.3 0)
@@ -6562,9 +6551,20 @@
 		)
 		(uuid "8d99ef13-44c4-4de5-802a-509e77ed068f")
 	)
+	(text "TODO J18: Update footprint for Amphenol 54602-908LF (RS 182-3029). \nVerify footprint against manufacturer drawings."
+		(exclude_from_sim no)
+		(at 214.376 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b81a0c9d-37a4-4a5e-9e1d-4d6f91a3c21e")
+	)
 	(text "The Feedback LED is not part of the AVR HDPI header standard, however, I\nhave included it on the un-used pin so that I can have a status/feedback\nLED for visual feedback from the microcontroller."
 		(exclude_from_sim no)
-		(at 175.26 80.01 0)
+		(at 201.676 134.366 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -6586,7 +6586,7 @@
 		(uuid "1fc20467-a2b5-4e0c-9745-bce7f28678d3")
 	)
 	(junction
-		(at 142.24 157.48)
+		(at 142.24 160.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "27808a48-0fe8-4f12-baaa-c402d72c0751")
@@ -6739,7 +6739,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 157.48) (xy 149.86 157.48)
+			(xy 142.24 160.02) (xy 149.86 160.02)
 		)
 		(stroke
 			(width 0)
@@ -6766,6 +6766,16 @@
 			(type default)
 		)
 		(uuid "08545a24-badb-41bf-a591-177eb44b480c")
+	)
+	(wire
+		(pts
+			(xy 142.24 147.32) (xy 142.24 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "091cd0f2-c5f8-4763-a77f-260b63014c72")
 	)
 	(wire
 		(pts
@@ -7039,7 +7049,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 142.24) (xy 149.86 157.48)
+			(xy 149.86 142.24) (xy 149.86 160.02)
 		)
 		(stroke
 			(width 0)
@@ -7149,6 +7159,16 @@
 	)
 	(wire
 		(pts
+			(xy 142.24 142.24) (xy 142.24 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e314bb5-8589-41de-be64-82081cae75c5")
+	)
+	(wire
+		(pts
 			(xy 146.05 22.86) (xy 137.16 22.86)
 		)
 		(stroke
@@ -7179,7 +7199,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 157.48) (xy 142.24 157.48)
+			(xy 139.7 160.02) (xy 142.24 160.02)
 		)
 		(stroke
 			(width 0)
@@ -7329,7 +7349,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 157.48) (xy 134.62 157.48)
+			(xy 132.08 160.02) (xy 134.62 160.02)
 		)
 		(stroke
 			(width 0)
@@ -7346,16 +7366,6 @@
 			(type default)
 		)
 		(uuid "7c0337e2-2bcb-4fc4-9644-718a0b46903f")
-	)
-	(wire
-		(pts
-			(xy 99.06 24.13) (xy 99.06 29.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c2e7bf5-06f0-4a2f-b326-f7aeb277c614")
 	)
 	(wire
 		(pts
@@ -7546,16 +7556,6 @@
 			(type default)
 		)
 		(uuid "b0e4c437-1737-4ba7-bd8a-e30c9733f8fa")
-	)
-	(wire
-		(pts
-			(xy 142.24 147.32) (xy 142.24 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6855b0e-e782-4040-af8e-7cbcc432538d")
 	)
 	(wire
 		(pts
@@ -7769,7 +7769,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 34.29) (xy 99.06 36.83)
+			(xy 99.06 31.75) (xy 99.06 34.29)
 		)
 		(stroke
 			(width 0)
@@ -7789,7 +7789,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 144.78) (xy 132.08 157.48)
+			(xy 132.08 144.78) (xy 132.08 160.02)
 		)
 		(stroke
 			(width 0)
@@ -7896,6 +7896,16 @@
 			(type default)
 		)
 		(uuid "ed58bacf-65c0-4387-b53f-490792bcfb4b")
+	)
+	(wire
+		(pts
+			(xy 99.06 24.13) (xy 99.06 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0289f48-c0f1-4eb2-a250-8e59c2244716")
 	)
 	(wire
 		(pts
@@ -8246,7 +8256,7 @@
 	(netclass_flag ""
 		(length 1)
 		(shape round)
-		(at 142.24 146.05 90)
+		(at 142.24 148.59 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8257,7 +8267,7 @@
 		)
 		(uuid "29df4ed7-bd17-4525-aff9-5a7ca9905c9b")
 		(property "Netclass" "PCBway min 1 oz "
-			(at 141.24 145.4201 90)
+			(at 141.24 147.9601 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8268,7 +8278,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at -102.87 118.11 0)
+			(at -102.87 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8894,7 +8904,7 @@
 	(netclass_flag ""
 		(length 1)
 		(shape round)
-		(at 99.06 27.94 90)
+		(at 99.06 25.4 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8905,7 +8915,7 @@
 		)
 		(uuid "b9887b75-4ac9-4b61-9def-b0e4710ce655")
 		(property "Netclass" "PCBway min 1 oz "
-			(at 98.06 27.3101 90)
+			(at 98.06 24.7701 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8916,7 +8926,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at -146.05 0 0)
+			(at -146.05 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9626,7 +9636,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 137.16 157.48 270)
+		(at 137.16 160.02 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9637,16 +9647,6 @@
 		(fields_autoplaced yes)
 		(uuid "22cb08bd-f727-43c8-a5f7-04c2065932d3")
 		(property "Reference" "R19"
-			(at 137.16 152.4 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10"
 			(at 137.16 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9656,8 +9656,18 @@
 				)
 			)
 		)
+		(property "Value" "10"
+			(at 137.16 157.48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 137.16 157.48 0)
+			(at 137.16 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9668,7 +9678,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 157.48 0)
+			(at 137.16 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9679,7 +9689,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 137.16 157.48 0)
+			(at 137.16 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9949,7 +9959,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "38de0861-11ac-4548-9761-ba92d587948f")
 		(property "Reference" "J19"
@@ -11459,7 +11469,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 36.83 0)
+		(at 99.06 34.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11470,7 +11480,7 @@
 		(fields_autoplaced yes)
 		(uuid "83c6f593-a047-47b7-b455-45b4007151a3")
 		(property "Reference" "#PWR064"
-			(at 99.06 43.18 0)
+			(at 99.06 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11481,7 +11491,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 101.6 38.0999 0)
+			(at 101.6 35.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11492,7 +11502,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 36.83 0)
+			(at 99.06 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11503,7 +11513,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 36.83 0)
+			(at 99.06 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11514,7 +11524,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 99.06 36.83 0)
+			(at 99.06 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11616,7 +11626,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 99.06 31.75 0)
+		(at 99.06 29.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11627,7 +11637,7 @@
 		(fields_autoplaced yes)
 		(uuid "88ce28c9-bfae-4def-995a-e436b089bf08")
 		(property "Reference" "R16"
-			(at 101.6 30.4799 0)
+			(at 101.6 27.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11638,7 +11648,7 @@
 			)
 		)
 		(property "Value" "470"
-			(at 101.6 33.0199 0)
+			(at 101.6 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11649,7 +11659,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 99.06 31.75 0)
+			(at 99.06 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11660,7 +11670,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 31.75 0)
+			(at 99.06 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11671,7 +11681,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 99.06 31.75 0)
+			(at 99.06 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13037,7 +13047,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 142.24 142.24 180)
+		(at 142.24 144.78 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13048,17 +13058,6 @@
 		(fields_autoplaced yes)
 		(uuid "b327d889-77f1-4b1e-8bd8-f4a7a9a31be2")
 		(property "Reference" "R17"
-			(at 144.78 140.9699 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "120"
 			(at 144.78 143.5099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13069,8 +13068,19 @@
 				(justify right)
 			)
 		)
+		(property "Value" "120"
+			(at 144.78 146.0499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 142.24 142.24 0)
+			(at 142.24 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13081,7 +13091,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 142.24 0)
+			(at 142.24 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13092,7 +13102,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 142.24 142.24 0)
+			(at 142.24 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13119,7 +13129,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Bridged")
-		(at 142.24 152.4 90)
+		(at 142.24 154.94 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13130,17 +13140,6 @@
 		(fields_autoplaced yes)
 		(uuid "b7000000-0000-4000-8000-000000000003")
 		(property "Reference" "JP4"
-			(at 144.78 151.1299 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Terminate?"
 			(at 144.78 153.6699 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13151,8 +13150,19 @@
 				(justify right)
 			)
 		)
+		(property "Value" "Terminate?"
+			(at 144.78 156.2099 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm"
-			(at 142.24 152.4 0)
+			(at 142.24 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13163,7 +13173,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 148.59 152.4 0)
+			(at 148.59 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13174,7 +13184,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-			(at 147.32 152.4 0)
+			(at 147.32 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
