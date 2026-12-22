@@ -24,15 +24,15 @@ You may use, study, modify, and redistribute the source code, schematic and PCB 
 - [UART TX/RX swapping made simple](https://philipmcgaw.com/uart-tx-rx-swapping-made-simple/) — poka‑yoke UART symbol and footprints used on this board
 - [KiCad](https://www.kicad.org/) — PCB design software
 
-## Design review — 13 December 2026 (updated 20 December 2026)
+## Design review — 13 December 2026 (updated 22 December 2026)
 
-This review records an engineering review of the current KiCad schematic and PCB layout. It is a design review, not a claim that the assembled board has been electrically tested. Confirm the points below against the final schematic, component datasheets, and the intended USB-to-UART adapter before manufacture.
+This review records a static engineering review of the current KiCad schematic and PCB source files. It is not a claim that the assembled board has been electrically tested or that KiCad ERC/DRC has passed. The schematic and PCB each contain 28 matching component references; the PCB source contains 190 track segments, 11 vias and one copper zone. All functional pads are assigned to nets; J18 has four unconnected mechanical/shield pads. A KiCad ERC/DRC run, visual layout inspection and powered bench validation remain outstanding. Confirm the points below against the final schematic, component datasheets, and the intended USB-to-UART adapter before manufacture.
 
 ### Overall assessment
 
 The overall concept is sound: a common USB-to-TTL serial adapter is broken out to UPDI, two UART interfaces, and an RS-485 interface. The solder-selectable TX/RX crossover is a useful poka-yoke feature. The UPDI single-wire interface and shared UART resources are reasonable for a compact development/programming board.
 
-The board does not need a wholesale redesign. The RS-485 transceiver has been changed in the schematic to the STMicroelectronics ST4E1240 device, and the PCB footprint value has also been updated. The schematic now uses the JP3-selected +VSW rail for U7, includes local 100 nF decoupling, provides an RTS0 pull-down for a receive-safe default, and shows a normally bridged 120 Ω termination link. The PCB layout has not yet been updated to implement the revised JP3 supply arrangement or add JP4, and electrical/visual validation remains outstanding.
+The overall architecture remains viable and does not presently indicate a need for wholesale redesign. The current schematic and PCB both contain the STMicroelectronics ST4E1240 transceiver, JP3 supply selection, C20 local decoupling, R21 RTS0 pull-down, JP4 120 Ω termination link, and D14 Schottky-isolated J18 supply output. The earlier review statement that the PCB lacked the revised JP3 arrangement and JP4 is superseded. Static connectivity checks show the U7 pin mapping and these component-to-net connections are consistent. Important power-selection ambiguity remains: JP3 and J19 are parallel selectors, and the stated 5 V default is not established by either open solder jumper or an unshunted header. The J18 footprint is still generic and has not been verified for the selected Amphenol connector. ERC/DRC, visual layout review and electrical testing remain outstanding.
 
 ### Findings and actions
 
@@ -46,7 +46,7 @@ The board does not need a wholesale redesign. The RS-485 transceiver has been ch
 
    The exact **ST4E1240DT SO-8** order code is rated **−40 °C to +85 °C**; the +125 °C rating belongs to the DFN8 ST4E1240IQT variant. RS currently displays +125 °C in one product attribute, so use the manufacturer's ordering table as authoritative.
 
-   The ST4E1240DT is now the selected common transceiver for this interface and the Buoy common PCB. The schematic symbol has been changed to ST4E1240 and U7 VCC follows +VSW. The PCB footprint value is also ST4E1240, but the PCB still needs review and update. The symbol/footprint pin mapping, exact package suffix, and PCB pad-to-net mapping must be checked against the datasheet before manufacture. Local 100 nF decoupling is present in the schematic. Continue to review bus termination, biasing, connector protection and cable EMC independently.
+   The ST4E1240DT is the selected common transceiver for this interface and the Buoy common PCB. The schematic symbol and PCB footprint are both ST4E1240 in SO-8. The symbol pinout matches the ST datasheet: pin 1 RO, pin 2 active-low RE, pin 3 DE, pin 4 D, pin 5 GND, pin 6 A, pin 7 B, and pin 8 VCC. The PCB pad-to-net mapping is consistent: RO to RX0; RE and DE together to RTS0; D to TX0; A and B through their respective 10 Ω series resistors R18/R19; GND to ground; and VCC to the JP3-selected +Ve rail. C20 is fitted in the PCB data between +Ve and GND. The exact manufacturer order code ST4E1240DT and manufacturer field should still be recorded in the KiCad BOM fields. The SO-8 footprint and pad geometry must be checked in the final CAD/DRC review. Continue to review bus termination, biasing, connector protection and cable EMC independently.
 
    Supplier policy for this project is RS Components first, Farnell second. Do not introduce a third supplier without a compelling, explicitly justified reason.
 
@@ -58,11 +58,11 @@ The board does not need a wholesale redesign. The RS-485 transceiver has been ch
 
 3. **[Schematic updated — PCB implementation outstanding] RS-485 termination**
 
-   R17 provides 120 Ω termination across A and B. JP4 is now shown in the schematic as a normally bridged solder jumper; cut the bridge to disconnect termination when the board is not at a physical end of the RS-485 trunk. A bus should normally have termination only at its two physical ends. The PCB has not yet been updated to add/verify JP4, so this action is not complete at board-layout level. The intended use is a short, temporary bench connection.
+   R17 provides 120 Ω termination across A and B. JP4 is present in both schematic and PCB as a normally bridged solder jumper. The PCB pad/net mapping places JP4 in series with R17 between B and A. Cut the bridge to disconnect termination when the board is not at a physical end of the RS-485 trunk. A bus should normally have termination only at its two physical ends. The intended use is a short, temporary bench connection; verify the solder-jumper default and actual resistance on the assembled board.
 
 4. **[Schematic updated — placement verification outstanding] Local U7 decoupling**
 
-   A **100 nF ceramic bypass capacitor (C20)** is present between U7 VCC and GND in the schematic. Confirm its PCB placement is close to the transceiver supply pins with short connections. This is local supply decoupling and should be present regardless of whether the transceiver is powered from 3.3 V or 5 V.
+   A **100 nF ceramic bypass capacitor (C20)** is present between U7 VCC and GND in both schematic and PCB. Its PCB footprint is placed adjacent to U7. Confirm the actual supply-pin-to-capacitor loop and ground return in the visual layout review; keep the connections short and low-inductance. This is local supply decoupling and should be present regardless of whether the transceiver is powered from 3.3 V or 5 V.
 
 5. **[Scope clarification] RS-485 port protection and intended use**
 
@@ -103,9 +103,9 @@ The board does not need a wholesale redesign. The RS-485 transceiver has been ch
    UART0 is shared between the external UART0 connector, the RS-485 transceiver, and the J1 crossover path. UART1 is shared between the external UART1 connector and the UPDI interface. These are alternative uses of the same serial resources, not independent interfaces that can all operate concurrently. Make this explicit in the connector/use documentation.
 
 
-11. **[Agreed design change — schematic and PCB implementation outstanding] RJ45 engineering connector and isolated target supply**
+11. **[Electrical implementation present — footprint/BOM verification outstanding] 8P8C engineering connector and isolated target supply**
 
-   Add an 8P8C connector as a proprietary engineering cable interface only. It is **not Ethernet**: do not fit Ethernet magnetics, enable PoE, or connect it to network equipment. Mark the connector and nearby silkscreen clearly as **ENGINEERING — NOT ETHERNET**. Use a straight-through cable.
+   J18 is present in the schematic and PCB as an 8P8C proprietary engineering cable interface only. It is **not Ethernet**: do not fit Ethernet magnetics, enable PoE, or connect it to network equipment. Mark the connector and nearby silkscreen clearly as **ENGINEERING — NOT ETHERNET**. Use a straight-through cable.
 
    **Selected connector for J18:** Amphenol **54602-908LF**, RS Components stock number **182-3029**. This is an unshielded, right-angle, through-hole 8P8C PCB jack. The intended mating-face orientation is tab-down. The current schematic symbol is J18 (Engineering port), but its footprint is still `Connector_RJ:RJ45_RCH_RC01937`; update/verify the footprint against the Amphenol manufacturer drawing before fabrication. Add the manufacturer and MPN to J18 KiCad BOM fields, then regenerate `KiCAD/bom/ibom.html`. Do not hand-edit the generated interactive BOM.
 
@@ -124,11 +124,25 @@ The board does not need a wholesale redesign. The RS-485 transceiver has been ch
 
    Pins 3 and 6 form the RS-485 pair. Pins 2 and 4 are both ground. Pin 5 carries the JP3-selected nominal 3.3 V or 5 V supply, less the Schottky forward voltage. UART and UPDI logic levels are not level-shifted by this connector; verify compatibility with the connected target.
 
-   Fit a **Vishay SS14-E3/61T** series Schottky diode, SMA package, RS Components stock number **638-7915**. Connect its anode to JP3-selected **+VSW** and its cathode to RJ45 pin 5 (**+VSW_OUT**). U7 and the UPDI-interface's own circuitry remain connected directly to +VSW, upstream of this diode. This arrangement allows the interface to source the external target but blocks positive supply back-feed from the target through pin 5.
+   D14, **Vishay SS14-E3/61T**, SMA package, RS Components stock number **638-7915**, is now present in both schematic and PCB. Its PCB pad mapping is pad 2 (+Ve, anode) to pad 1 (+VSW_OUT, cathode), matching the intended direction. U7 and the interface circuitry remain upstream of this diode. This arrangement allows the interface to source the external target but blocks positive supply back-feed through J18 pin 5. Confirm the diode's physical orientation and thermal performance during layout/assembly review.
 
-   The external supply output is intended for boards drawing up to approximately **350–400 mA**. The SS14's 1 A average forward-current rating provides current margin; confirm forward drop, diode dissipation, PCB copper/thermal conditions, and the actual USB adapter's available current during detailed design and bench testing. The diode drop is accepted: pin 5 is a nominal JP3-selected supply, not a regulated 3.3 V/5 V output.
+   **Do not treat 350–400 mA as a validated output-current rating.** The SS14's 1 A average forward-current rating is a component limit under specified thermal conditions, not a board-level current guarantee. The usable output current is constrained by the USB-to-TTL adapter, host port, upstream wiring, JP3/J19 selector, PCB copper, connector and diode dissipation. Establish a measured and documented current budget before connecting a load. The diode drop is accepted: pin 5 is a nominal JP3-selected supply, not a regulated 3.3 V/5 V output.
 
    This diode isolates only the positive supply conductor. Review signal-pin paths for phantom powering when either board is unpowered. The 400 mA external load must be included in the total USB current budget alongside the interface's own consumption.
+
+12. **[High priority — resolve before powering the board] JP3 and J19 are duplicate voltage selectors**
+
+   JP3 is a three-pad open solder jumper and J19 is a three-pin header. Both are wired in parallel to the same three nets: pin/pad 1 = +5V, 2 = +Ve, and 3 = +3V3. Each selector independently connects the common +Ve rail to one source rail. If JP3 is bridged to 5 V while a shunt on J19 selects 3.3 V (or vice versa), the two source rails are directly shorted together. If neither selector is closed, +Ve is not selected and U7/J18's switched output will be unpowered.
+
+   The schematic annotation says "1–2 = 5 V (default)", but the PCB uses an open solder-jumper footprint and a plain 1x3 header; the PCB source does not itself establish a 5 V default. Define the assembly configuration explicitly. Use only one selector method at a time: either bridge JP3 and leave J19 open, or fit a shunt on J19 and leave JP3 open. Label the unused selector as DNP/open and document the selected voltage on the assembled board. Do not connect power until this is unambiguous.
+
+13. **[High priority — power-source and current-budget verification] External supply, USB back-feed and connector rails**
+
+   J16 ("Voltage in") is a three-pin connector carrying +5V, +Ve and +3V3; it has no ground pin. J10/J12 expose the USB-adapter supply rails, and J19/JP3 select +Ve from the +5V or +3V3 rail. This is not, by itself, an isolated external power input. Document exactly how an external supply is connected, where its return is connected, and which rails it is permitted to drive. Do not allow an external supply to parallel or back-feed the USB-to-TTL adapter or host USB port. Confirm whether the adapter's 3.3 V output is capable of powering U7 and any connected target load; do not infer current capability from the nominal rail voltage.
+
+   J13 pin 1 is connected directly to +5V, whereas J18 pin 5 is +Ve after D14. These are different supply arrangements and must be labelled/documented as such. Treat J13 pin 1 as a supply output only; an externally powered device must not drive it. D14 protects only the positive supply path through J18 pin 5. It does not isolate UPDI, UART or RS-485 signal pins from phantom powering when one side is unpowered. UART0 TX/RX on J18 are direct signal connections, so confirm power sequencing and target input limits. Add suitable protection or operating restrictions if hot-plugging with either side unpowered is required.
+
+   The previous 350–400 mA output figure is not validated and must not be used as a design rating until the adapter, USB source, traces, connector, diode temperature rise and load have been assessed together.
 
 ### UPDI interface assessment
 
@@ -139,7 +153,8 @@ This assessment assumes the diode orientation and resistor connections match the
 ### Pre-release verification checklist
 
 - [x] Replace MAX3072E with ST4E1240 in the schematic; update the PCB footprint value to ST4E1240.
-- [ ] Verify U7 symbol pin mapping, SO-8 footprint, exact ST4E1240DT package suffix, and PCB pad-to-net mapping against the manufacturer datasheet.
+- [x] Cross-check U7 symbol pin mapping and PCB pad-to-net mapping against the ST4E1240 datasheet (RO/RE/DE/D/GND/A/B/VCC = pins 1–8).
+- [ ] Record exact ST4E1240DT manufacturer part number in KiCad BOM fields and complete final SO-8 footprint/DRC review.
 - [x] Connect U7 VCC to the JP3-selected +VSW rail in the schematic so it can match the target MCU supply.
 - [x] Add/confirm C20, 100 nF, between U7 VCC and GND in the schematic.
 - [ ] Verify C20 placement and routing on the PCB.
@@ -147,18 +162,19 @@ This assessment assumes the diode orientation and resistor connections match the
 - [x] Add R21 pull-down to RTS0 in the schematic for a receive-safe hardware default.
 - [ ] Confirm RTS0 polarity in host software and verify the PCB implementation.
 - [x] Configure JP4 as a normally bridged 120 Ω termination link in the schematic.
-- [ ] Add/update JP4 on the PCB and verify its connection to R17 and the A/B bus.
-- [ ] Verify JP3 PCB pads, +5 V/+3V3 selection, and +VSW routing to U7 and the target supply.
+- [x] Add JP4 to the PCB and verify its connection in the PCB source: JP4 and R17 form the 120 Ω path between A and B.
+- [x] Verify JP3 PCB pads and +Ve routing to U7 and D14.
+- [ ] Resolve the parallel JP3/J19 selector arrangement; ensure only one selector is used and define the actual assembly default before power is applied.
 - [ ] Confirm the 120 Ω termination is enabled only when this board is at a physical bus end.
 - [ ] Check RS-485 waveform and communications with the intended cable and baud rate; the UPDI-interface baud rate must be no higher than the buoy's configured rate.
 - [ ] Keep the intended-use limitation explicit: engineer-operated bench-top diagnostic tool, temporary connections only; no external A/B TVS is required for this stated use case. Reassess protection if the use changes to permanent installation or long/external cabling.
-- [ ] Document allowed USB and external power-source combinations; check for back-feeding.
+- [ ] Document the J16 external-supply arrangement, common ground/return, and all allowed USB/external power-source combinations; check for back-feeding. Clarify that J13 pin 1 is direct +5V, whereas J18 pin 5 is diode-isolated +Ve.
 - [ ] Confirm adapter UART logic levels against the target voltage and MCU input limits.
 - [ ] Label J1 as an extended, non-standard UPDI header.
 - [ ] Document UART0/UART1 resource sharing and the lack of high-voltage UPDI activation.
-- [ ] Update J18 to Amphenol 54602-908LF (RS 182-3029); verify the right-angle through-hole footprint and tab-down orientation against the manufacturer drawing, add the MPN to KiCad BOM fields, and regenerate the interactive BOM. Retain the agreed pinout and "ENGINEERING — NOT ETHERNET" marking.
-- [ ] Add Vishay SS14-E3/61T (RS 638-7915) in series from JP3 +VSW to RJ45 pin 5, anode towards JP3 and cathode towards the connector; keep U7 powered upstream of the diode.
-- [ ] Verify the 350–400 mA external-load case, diode drop/dissipation, USB adapter current budget, and signal-pin phantom-power paths.
+- [ ] Replace the generic J18 footprint with a footprint verified against the Amphenol 54602-908LF drawing (RS 182-3029). The existing footprint includes unconnected shield pads; the selected Amphenol part is specified without grounding tabs. Check locating pegs, contact numbering, body outline, tab-down orientation and board-edge position. Add Manufacturer/MPN/RS fields and regenerate the interactive BOM. Retain the agreed pinout and "ENGINEERING — NOT ETHERNET" marking.
+- [x] Add D14, Vishay SS14-E3/61T (RS 638-7915), in series from +Ve to J18 pin 5; PCB pad 2 is +Ve/anode and pad 1 is +VSW_OUT/cathode. Confirm physical diode orientation at assembly.
+- [ ] Establish a measured board-level current rating; the previous 350–400 mA figure is not validated by the diode's 1 A rating. Verify diode drop/dissipation, USB adapter current budget, connector and copper limits, and signal-pin phantom-power paths.
 - [ ] Perform powered bench tests with the intended short bench cable and connected equipment. Do not treat the board as suitable for long-term connection to an installation or field wiring.
 
 ### References
