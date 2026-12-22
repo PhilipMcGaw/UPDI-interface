@@ -107,6 +107,8 @@ The board does not need a wholesale redesign. The RS-485 transceiver has been ch
 
    Add an 8P8C connector as a proprietary engineering cable interface only. It is **not Ethernet**: do not fit Ethernet magnetics, enable PoE, or connect it to network equipment. Mark the connector and nearby silkscreen clearly as **ENGINEERING — NOT ETHERNET**. Use a straight-through cable.
 
+   **Selected connector for J18:** Amphenol **54602-908LF**, RS Components stock number **182-3029**. This is an unshielded, right-angle, through-hole 8P8C PCB jack. The intended mating-face orientation is tab-down. The current schematic symbol is J18 (Engineering port), but its footprint is still `Connector_RJ:RJ45_RCH_RC01937`; update/verify the footprint against the Amphenol manufacturer drawing before fabrication. Add the manufacturer and MPN to J18 KiCad BOM fields, then regenerate `KiCAD/bom/ibom.html`. Do not hand-edit the generated interactive BOM.
+
    Agreed pin assignment:
 
    | Pin | Signal |
@@ -154,7 +156,7 @@ This assessment assumes the diode orientation and resistor connections match the
 - [ ] Confirm adapter UART logic levels against the target voltage and MCU input limits.
 - [ ] Label J1 as an extended, non-standard UPDI header.
 - [ ] Document UART0/UART1 resource sharing and the lack of high-voltage UPDI activation.
-- [ ] Add the 8P8C engineering connector with the agreed pinout; label it "ENGINEERING — NOT ETHERNET".
+- [ ] Update J18 to Amphenol 54602-908LF (RS 182-3029); verify the right-angle through-hole footprint and tab-down orientation against the manufacturer drawing, add the MPN to KiCad BOM fields, and regenerate the interactive BOM. Retain the agreed pinout and "ENGINEERING — NOT ETHERNET" marking.
 - [ ] Add Vishay SS14-E3/61T (RS 638-7915) in series from JP3 +VSW to RJ45 pin 5, anode towards JP3 and cathode towards the connector; keep U7 powered upstream of the diode.
 - [ ] Verify the 350–400 mA external-load case, diode drop/dissipation, USB adapter current budget, and signal-pin phantom-power paths.
 - [ ] Perform powered bench tests with the intended short bench cable and connected equipment. Do not treat the board as suitable for long-term connection to an installation or field wiring.
