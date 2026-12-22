@@ -36,7 +36,7 @@ The overall architecture remains viable and does not presently indicate a need f
 
 ### Findings and actions
 
-1. **[Schematic updated — PCB and verification outstanding] Replace MAX3072E with ST4E1240DT**
+1. **[Schematic and PCB updated — BOM/DRC verification outstanding] Replace MAX3072E with ST4E1240DT**
 
    The MAX3072E is a 3.3 V RS-485 transceiver; its specified operating supply is 3.3 V ±10 %. The current design connects its VCC pin to +5 V, which is outside its operating specification. Do not power the MAX3072E from +5 V.
 
@@ -56,11 +56,11 @@ The overall architecture remains viable and does not presently indicate a need f
 
    A 10 kΩ pull-down (R21) has been added to RTS0 in the schematic. This makes the intended hardware default receive, with the driver disabled, while the adapter is disconnected, resetting, or not actively driving the control line. Confirm RTS polarity in the host software and verify the physical PCB implementation.
 
-3. **[Schematic updated — PCB implementation outstanding] RS-485 termination**
+3. **[Schematic and PCB updated — assembly verification outstanding] RS-485 termination**
 
    R17 provides 120 Ω termination across A and B. JP4 is present in both schematic and PCB as a normally bridged solder jumper. The PCB pad/net mapping places JP4 in series with R17 between B and A. Cut the bridge to disconnect termination when the board is not at a physical end of the RS-485 trunk. A bus should normally have termination only at its two physical ends. The intended use is a short, temporary bench connection; verify the solder-jumper default and actual resistance on the assembled board.
 
-4. **[Schematic updated — placement verification outstanding] Local U7 decoupling**
+4. **[Schematic and PCB updated — layout verification outstanding] Local U7 decoupling**
 
    A **100 nF ceramic bypass capacitor (C20)** is present between U7 VCC and GND in both schematic and PCB. Its PCB footprint is placed adjacent to U7. Confirm the actual supply-pin-to-capacitor loop and ground return in the visual layout review; keep the connections short and low-inductance. This is local supply decoupling and should be present regardless of whether the transceiver is powered from 3.3 V or 5 V.
 
@@ -157,7 +157,7 @@ This assessment assumes the diode orientation and resistor connections match the
 - [ ] Record exact ST4E1240DT manufacturer part number in KiCad BOM fields and complete final SO-8 footprint/DRC review.
 - [x] Connect U7 VCC to the JP3-selected +VSW rail in the schematic so it can match the target MCU supply.
 - [x] Add/confirm C20, 100 nF, between U7 VCC and GND in the schematic.
-- [ ] Verify C20 placement and routing on the PCB.
+- [ ] Visually verify C20 placement and the supply/ground return loop on the PCB; no layout DRC/inspection has yet been run.
 - [ ] Confirm current RS Components stock and longer-term supply before production; Farnell is the only routine alternative supplier.
 - [x] Add R21 pull-down to RTS0 in the schematic for a receive-safe hardware default.
 - [ ] Confirm RTS0 polarity in host software and verify the PCB implementation.
