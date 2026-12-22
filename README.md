@@ -32,7 +32,7 @@ This review records a static engineering review of the current KiCad schematic a
 
 The overall concept is sound: a common USB-to-TTL serial adapter is broken out to UPDI, two UART interfaces, and an RS-485 interface. The solder-selectable TX/RX crossover is a useful poka-yoke feature. The UPDI single-wire interface and shared UART resources are reasonable for a compact development/programming board.
 
-The overall architecture remains viable and does not presently indicate a need for wholesale redesign. The current schematic and PCB both contain the STMicroelectronics ST4E1240 transceiver, JP3 supply selection, C20 local decoupling, R21 RTS0 pull-down, JP4 120 Ω termination link, and D14 Schottky-isolated J18 supply output. The earlier review statement that the PCB lacked the revised JP3 arrangement and JP4 is superseded. Static connectivity checks show the U7 pin mapping and these component-to-net connections are consistent. Important power-selection ambiguity remains: JP3 and J19 are parallel selectors, and the stated 5 V default is not established by either open solder jumper or an unshunted header. The J18 footprint is still generic and has not been verified for the selected Amphenol connector. ERC/DRC, visual layout review and electrical testing remain outstanding.
+The overall architecture remains viable and does not presently indicate a need for wholesale redesign. The current schematic and PCB both contain the STMicroelectronics ST4E1240 transceiver, JP3 supply selection, C20 local decoupling, R21 RTS0 pull-down, JP4 120 Ω termination link, and D14 Schottky-isolated J18 supply output. The earlier review statement that the PCB lacked the revised JP3 arrangement and JP4 is superseded. Static connectivity checks show the U7 pin mapping and these component-to-net connections are consistent. JP3 and J19 provide two alternative assembly options for selecting the target supply: a removable shunt for a reconfigurable development box, or a solder bridge for a fixed-voltage build. They must not both be populated/closed. The J18 footprint is still generic and has not been verified for the selected Amphenol connector. ERC/DRC, visual layout review and electrical testing remain outstanding.
 
 ### Findings and actions
 
@@ -130,11 +130,14 @@ The overall architecture remains viable and does not presently indicate a need f
 
    This diode isolates only the positive supply conductor. Review signal-pin paths for phantom powering when either board is unpowered. The 400 mA external load must be included in the total USB current budget alongside the interface's own consumption.
 
-12. **[High priority — resolve before powering the board] JP3 and J19 are duplicate voltage selectors**
+12. **[Intentional alternative assembly options — mutual exclusion required] Selectable or fixed target supply (JP3/J19)**
 
-   JP3 is a three-pad open solder jumper and J19 is a three-pin header. Both are wired in parallel to the same three nets: pin/pad 1 = +5V, 2 = +Ve, and 3 = +3V3. Each selector independently connects the common +Ve rail to one source rail. If JP3 is bridged to 5 V while a shunt on J19 selects 3.3 V (or vice versa), the two source rails are directly shorted together. If neither selector is closed, +Ve is not selected and U7/J18's switched output will be unpowered.
+   JP3 is a three-pad solder jumper and J19 is a three-pin header. Both connect the same three nets: pin/pad 1 = +5V, 2 = +Ve, and 3 = +3V3. This is intentional: the board can be assembled in either of two configurations, depending on its role.
 
-   The schematic annotation says "1–2 = 5 V (default)", but the PCB uses an open solder-jumper footprint and a plain 1x3 header; the PCB source does not itself establish a 5 V default. Define the assembly configuration explicitly. Use only one selector method at a time: either bridge JP3 and leave J19 open, or fit a shunt on J19 and leave JP3 open. Label the unused selector as DNP/open and document the selected voltage on the assembled board. Do not connect power until this is unambiguous.
+   - **Development-box configuration (J19):** fit the 1x3 header and use a removable shunt to select either 3.3 V or 5 V. Leave JP3 open. This allows the target supply to be changed without soldering.
+   - **Fixed-voltage configuration (JP3):** select either 3.3 V or 5 V by bridging the appropriate JP3 pads. Leave J19 unpopulated (or ensure no shunt is fitted). This provides a fixed supply selection for a dedicated build.
+
+   The two methods are alternatives, not independent selectors. Never bridge JP3 and fit a J19 shunt at the same time: mismatched selections would directly short +5V to +3V3. If neither selector is closed, +Ve is not selected and U7/J18's switched output will be unpowered. Record the chosen voltage and assembly option in the build documentation. The schematic annotation "1–2 = 5 V (default)" must not be interpreted as a universal default; the actual selection depends on the assembly option.
 
 13. **[High priority — power-source and current-budget verification] External supply, USB back-feed and connector rails**
 
@@ -164,7 +167,7 @@ This assessment assumes the diode orientation and resistor connections match the
 - [x] Configure JP4 as a normally bridged 120 Ω termination link in the schematic.
 - [x] Add JP4 to the PCB and verify its connection in the PCB source: JP4 and R17 form the 120 Ω path between A and B.
 - [x] Verify JP3 PCB pads and +Ve routing to U7 and D14.
-- [ ] Resolve the parallel JP3/J19 selector arrangement; ensure only one selector is used and define the actual assembly default before power is applied.
+- [ ] For each build, choose and document one JP3/J19 assembly option: J19 header plus removable shunt for a reconfigurable development box (JP3 open), or JP3 solder bridge for a fixed-voltage build (J19 unpopulated/no shunt). Never populate/close both selector methods; record whether 3.3 V or 5 V is selected.
 - [ ] Confirm the 120 Ω termination is enabled only when this board is at a physical bus end.
 - [ ] Check RS-485 waveform and communications with the intended cable and baud rate; the UPDI-interface baud rate must be no higher than the buoy's configured rate.
 - [ ] Keep the intended-use limitation explicit: engineer-operated bench-top diagnostic tool, temporary connections only; no external A/B TVS is required for this stated use case. Reassess protection if the use changes to permanent installation or long/external cabling.
